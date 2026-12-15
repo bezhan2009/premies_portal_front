@@ -140,8 +140,8 @@ export default function OpenClientCardModal({ client, onClose, onOpened }) {
       <div className="card-open-client"><strong>{job?.client?.name || [client.surname, client.name, client.patronymic].filter(Boolean).join(' ')}</strong><span>Клиент {code}</span><Tag>Именная карта</Tag></div>
       {error && <Alert type="warning" showIcon message={error} />}
       {loading ? <div className="card-open-loading"><Spin tip="Загружаем продукты и состояние операции"><div style={{ height: 60 }} /></Spin></div> : job ? <>
-        <Steps size="small" current={stepNumber(job.step)} status={alertType === 'error' ? 'error' : job.status === 'completed' ? 'finish' : 'process'} items={cardOpeningSteps.map(title => ({ title }))} />
-        <Alert type={alertType} showIcon message={job.message} description={job.status === 'completed' && 'Выпуск зарегистрирован в АБС. Статус заявления и карты указан ниже.'} />
+        <Steps size="small" current={job.status === 'completed' ? cardOpeningSteps.length : stepNumber(job.step)} status={alertType === 'error' ? 'error' : job.status === 'completed' ? 'finish' : 'process'} items={cardOpeningSteps.map(title => ({ title }))} />
+        <Alert type={alertType} showIcon message={job.status === 'completed' ? 'Карта выпущена успешно' : job.message} description={job.status === 'completed' && 'Выпуск зарегистрирован и проверен в АБС. Данные карты указаны ниже.'} />
         <Descriptions bordered size="small" column={{ xs: 1, sm: 2 }}>
           <Descriptions.Item label="Продукт">{catalog.find(card => card.code === job.product)?.name || job.product} · {job.product}</Descriptions.Item>
           <Descriptions.Item label="Валюта">{job.currency}</Descriptions.Item>
