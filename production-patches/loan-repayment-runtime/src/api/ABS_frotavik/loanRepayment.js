@@ -20,6 +20,9 @@ export const repaymentStates = {
   repayment_blocked:'Запрос погашения остановлен: задолженность изменилась',
   completed:'Погашение подтверждено', failed:'Платежка отклонена',
   retried:'Создана новая попытка', reset:'Попытка сброшена', repayment_paused:'Погашение приостановлено',
+  card_debit_ready:'Ожидается списание с карты', card_debit_sending:'Списание с карты отправлено; ожидается ответ ПЦ',
+  card_debit_unknown:'Результат списания с карты не подтверждён', card_debit_failed:'Списание с карты отклонено',
+  card_transfer_failed:'Карта списана, платежка не исполнена',
 };
 
 export const controlLoanRepayment = async (code, id, action, key, payload) =>
