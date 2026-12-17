@@ -1,0 +1,12 @@
+/* Header search field: transparent (the page background shows through); border and text unchanged.
+   #root raises specificity above the "Мягкий объём" input rule (background: var(--ui-inset) !important).
+   The results dropdown keeps its own background so results stay readable. */
+#root .app-header .header-center .search-container,
+#root .app-header .header-center .search-container:hover,
+#root .app-header .header-center .search-container.focused,
+#root .app-header .header-center .search-container .search-input,
+#root .app-header .header-center .search-container .search-input:hover,
+#root .app-header .header-center .search-container .search-input:focus,
+#root .app-header .header-center .search-container .search-input:focus-visible{
+  background:transparent!important;background-color:transparent!important;box-shadow:none!important;
+}
