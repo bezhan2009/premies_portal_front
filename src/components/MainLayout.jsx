@@ -13,6 +13,7 @@ import useNavigationStore from "../store/useNavigationStore.js";
 import { motion as Motion, AnimatePresence } from "framer-motion";
 import LiveWorkflowProvider from "./live-workflow/LiveWorkflowProvider.jsx";
 import UserProfileModalHost from "./general/UserProfileModalHost.jsx";
+import { installMenuPremium } from "./general/menuPremium.js";
 
 const MainLayout = () => {
   const { isSidebarOpen, toggleSidebar } = useSidebar();
@@ -22,6 +23,9 @@ const MainLayout = () => {
   useEffect(() => {
     applySettings();
   }, [applySettings]);
+
+  // Menu opening animation, menu/header search keyboard navigation and match highlighting.
+  useEffect(() => installMenuPremium(document), []);
 
   const getActiveLink = (pathname) => {
     // Product pages

@@ -85,3 +85,6 @@
 @import "checkbox.scss";
 @import "dashboard/CurrencyRates.scss";
 @import "components/RouteLayoutFixes.scss";
+
+// Premium side menu and header search (keep last: it refines the component styles above)
+@import "components/MenuPremium.scss";
