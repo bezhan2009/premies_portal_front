@@ -197,13 +197,26 @@
       if (!d) { d = { grow: f.login ? 0.8 : 0.5 + Math.random() * 0.12, seed: Math.random() * 1000, spriteGrow: -1, spriteW: 0, img: null, login: !!f.login, room: 99 }; capData.set(f.el, d); }
       d.el = f.el; return d;
     });
-    occlude(true);
+    track(); occlude(true);
+    var els = caps.map(function (c) { return c.el; });
+    if (resizeObserver && (els.length !== observed.length || els.some(function (e, i) { return e !== observed[i]; }))) { resizeObserver.disconnect(); els.forEach(function (e) { resizeObserver.observe(e); }); observed = els; }
   }
   // A cap shows only where the block's top edge is really visible.
+  // Re-read every cap's box each frame; returns true when any block moved or resized
+  // (side menu opening, panel resize, layout change) so visibility is re-probed at once.
+  function track() {
+    var moved = false;
+    caps.forEach(function (c) {
+      var r = c.el.getBoundingClientRect(), p = c.rect;
+      if (!p || Math.abs(r.left - p.left) > 0.5 || Math.abs(r.top - p.top) > 0.5 || Math.abs(r.width - p.width) > 0.5) moved = true;
+      c.rect = r;
+    });
+    return moved;
+  }
   function occlude(probeRoom) {
     occludeAt = performance.now();
     caps.forEach(function (c) {
-      var r = c.el.getBoundingClientRect(); c.rect = r; c.visible = false;
+      var r = c.rect || c.el.getBoundingClientRect(); c.rect = r; c.visible = false;
       if (r.width < 1 || r.top < 0 || r.top > H || r.right < 0 || r.left > W) return;
       var probes = [r.left + r.width * 0.25, r.left + r.width * 0.5, r.left + r.width * 0.75], ok = 0;
       for (var i = 0; i < 3; i++) { var hit = document.elementFromPoint(Math.min(W - 1, Math.max(0, probes[i])), r.top + 3); if (hit && (hit === c.el || c.el.contains(hit))) ok++; }
@@ -248,9 +261,11 @@
     if (!running) return;
     frame++;
     var dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
-    if (dirtyScan || now - scanAt > 4000) scan();
-    else if (scrolled || now - occludeAt > 400) occlude(false);
+    var moved = false;
+    if (dirtyScan || now - scanAt > 4000) { caps.forEach(function (c) { c.rect = null; }); scan(); moved = true; }
+    else { moved = track(); if (moved || scrolled || now - occludeAt > 400) occlude(false); }
     scrolled = false;
+    if (moved) settleUntil = now + 300;
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     var visibleCaps = settings.caps ? caps.filter(function (c) { return c.visible; }) : [];
@@ -286,13 +301,15 @@
       requestAnimationFrame(draw);
     } else {
       flakes = [];
-      // Static: redraw caps only after scroll, resize or DOM changes.
+      // Static: redraw caps after scroll, resize, DOM changes and while blocks still move.
       staticPending = false;
+      if (now < settleUntil) { staticPending = true; requestAnimationFrame(draw); }
     }
   }
-  var staticPending = false;
+  var staticPending = false, settleUntil = 0, resizeObserver = null, observed = [];
   function kick() { if (!running) return; if (!reduced.matches && settings.intensity > 0) return; if (staticPending) return; staticPending = true; requestAnimationFrame(draw); }
   function onScroll() { scrolled = true; kick(); }
+  function onLayout() { settleUntil = performance.now() + 700; kick(); }
   function onResize() { resize(); kick(); }
   function onVisibility() { if (document.hidden) stop(true); else if (settings.enabled) start(); }
   function start() {
@@ -306,6 +323,8 @@
     if (!observer) observer = new MutationObserver(function () { dirtyScan = true; kick(); });
     observer.observe(document.body, { childList: true, subtree: true });
     window.addEventListener('scroll', onScroll, { passive: true, capture: true });
+    if (!resizeObserver && window.ResizeObserver) resizeObserver = new ResizeObserver(onLayout);
+    ['transitionrun', 'transitionend', 'animationstart', 'animationend'].forEach(function (t) { document.addEventListener(t, onLayout, true); });
     window.addEventListener('resize', onResize, { passive: true });
     requestAnimationFrame(draw);
   }
@@ -313,6 +332,8 @@
     running = false; flakes = [];
     if (observer) observer.disconnect();
     window.removeEventListener('scroll', onScroll, { capture: true });
+    if (resizeObserver) resizeObserver.disconnect(); observed = [];
+    ['transitionrun', 'transitionend', 'animationstart', 'animationend'].forEach(function (t) { document.removeEventListener(t, onLayout, true); });
     window.removeEventListener('resize', onResize);
     if (canvas && !keepCanvas) canvas.remove();
     if (canvas && keepCanvas && ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
