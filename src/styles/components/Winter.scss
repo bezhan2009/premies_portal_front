@@ -1,0 +1,65 @@
+/* Activ Daily winter theme. Active only while <html> has .activ-winter
+ * (set by winter.js). Removing the class returns each user's own colours and
+ * wallpaper, which stay in their inline settings untouched. */
+html.activ-winter{
+  --activ-red:#c8102e;
+  --activ-red-hover:#a50d26;
+  --primary-color:var(--activ-red)!important;
+  --primary-hover:var(--activ-red-hover)!important;
+  --primary-rgb:200,16,46!important;
+  --primary-h:350!important;
+  --primary-s:85%!important;
+  --primary-l:42%!important;
+  --ui-wallpaper:var(--activ-winter-city,linear-gradient(180deg,#eef3f8,#dfe7f1))!important;
+  --ui-wallpaper-opacity:1!important;
+  --ui-wallpaper-rotation:0deg!important;
+  --ui-wallpaper-width:100vw!important;
+  --ui-wallpaper-height:100vh!important;
+  --ui-wallpaper-tint:linear-gradient(180deg,rgba(232,239,247,.16),rgba(36,58,88,.12))!important;
+  --ui-opacity:.74!important;
+}
+/* Frosted panels: the surfaces already blur what is behind them; add a cool
+ * hairline and a soft cold shadow. */
+html.activ-winter[data-ui-style=neumorphic] .daily-login .login-card{
+  background:rgba(250,252,255,.72);
+  border:1px solid rgba(255,255,255,.75);
+  box-shadow:0 18px 50px rgba(54,82,120,.22),inset 0 1px 0 rgba(255,255,255,.9);
+  backdrop-filter:blur(18px) saturate(1.15);-webkit-backdrop-filter:blur(18px) saturate(1.15);
+}
+/* Work pages: calmer, frostier city behind data than on the login screen. */
+html.activ-winter[data-ui-style=neumorphic] .daily-shell:after{background:linear-gradient(180deg,rgba(238,243,249,.62),rgba(228,236,245,.54))}
+html.activ-winter.dark[data-ui-style=neumorphic] .daily-shell:after{background:linear-gradient(180deg,rgba(10,18,30,.68),rgba(12,22,36,.62))}
+html.activ-winter .daily-shell{--ui-opacity:.86}
+html.activ-winter .daily-logo,
+html.activ-winter .login-header .daily-logo,
+html.activ-winter .header-logo .daily-logo{color:var(--activ-red)!important}
+html.activ-winter .daily-login .login-submit{background:var(--activ-red)!important}
+html.activ-winter .daily-login .login-submit:hover{background:var(--activ-red-hover)!important}
+html.activ-winter.dark,html.activ-winter[data-theme=dark]{
+  --ui-wallpaper-tint:linear-gradient(180deg,rgba(8,16,28,.62),rgba(10,20,34,.55))!important;
+  --activ-red:#e0475e;--activ-red-hover:#c93a50;
+}
+
+/* Snow layer: above content, below dialogs and menus; never takes input. */
+.activ-winter-snow{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none!important;z-index:900;user-select:none;contain:strict}
+@media print{.activ-winter-snow,.activ-winter-button,.activ-winter-menu{display:none!important}}
+
+/* Settings: header snowflake button + menu, /settings card */
+.activ-winter-button{display:inline-flex;align-items:center;justify-content:center;color:inherit;cursor:pointer}
+html.activ-winter .activ-winter-button{color:var(--activ-red)}
+.activ-winter-button.floating{position:fixed;left:18px;bottom:18px;z-index:950;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.8);background:rgba(250,252,255,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 6px 20px rgba(40,60,90,.18)}
+.activ-winter-button:focus-visible{outline:2px solid var(--primary-color);outline-offset:2px}
+.activ-winter-menu{position:fixed;z-index:1100;width:296px;padding:14px;border-radius:14px;background:rgba(var(--ui-surface-rgb,250,252,255),.96);color:var(--ui-text,#192638);border:1px solid var(--ui-border,#dfe4ea);box-shadow:0 16px 40px rgba(30,45,70,.22);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);font-size:13px}
+.activ-winter-menu[hidden]{display:none}
+.activ-winter-menu-title{display:flex;align-items:center;gap:8px;margin-bottom:10px;color:var(--primary-color)}
+.activ-winter-menu-title strong{color:var(--ui-text,#192638);font-size:14px}
+.activ-winter-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;cursor:pointer}
+.activ-winter-row input[type=checkbox]{width:16px;height:16px;accent-color:var(--primary-color);cursor:pointer}
+.activ-winter-col{flex-direction:column;align-items:stretch;cursor:default}
+.activ-winter-seg{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:3px;border-radius:10px;background:var(--bg-secondary,rgba(120,135,155,.12))}
+.activ-winter-seg button{border:0;border-radius:7px;padding:7px 2px;min-width:0;background:transparent;color:inherit;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.activ-winter-seg button[aria-checked=true]{background:var(--ui-surface,#fff);color:var(--primary-color);box-shadow:0 1px 4px rgba(30,45,70,.14)}
+.activ-winter-seg button:disabled{opacity:.45;cursor:default}
+.activ-winter-note{margin:8px 0 0;font-size:12px;color:var(--ui-text-muted,#687386);line-height:1.5}
+.activ-winter-settings .settings-card__title svg{color:var(--primary-color);flex-shrink:0}
+.activ-winter-settings .activ-winter-controls{max-width:520px}

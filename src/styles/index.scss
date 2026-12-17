@@ -88,3 +88,6 @@
 
 // Premium side menu and header search (keep last: it refines the component styles above)
 @import "components/MenuPremium.scss";
+
+// Winter theme (active only while <html> has .activ-winter, set by components/general/winter.js)
+@import "components/Winter.scss";

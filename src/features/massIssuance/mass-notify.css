@@ -1,0 +1,33 @@
+/* Mass issuance: section tabs, history, SMS/3DS installation */
+.mass-issuance-page.mi-premium .premium-heading{margin-bottom:18px}
+.mass-issuance-page .mi-premium-tabs{margin:0 0 22px;width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.mass-issuance-page .mi-premium-tabs::-webkit-scrollbar{display:none}
+.mass-issuance-page .mi-premium-tabs a{white-space:nowrap}
+.mi-history-table tbody tr{cursor:pointer;transition:background-color .15s ease}
+.mi-history-table tbody tr:hover,.mi-history-table tbody tr:focus-visible{background:var(--mi-page);outline:none}
+.mi-history-table tbody tr.selected{background:color-mix(in srgb,var(--mi-accent) 8%,transparent);box-shadow:inset 3px 0 0 var(--mi-accent)}
+.mi-history-filters{margin-top:14px}
+.mi-history-filters input:not([type]){min-width:min(360px,100%);min-height:38px;border:1px solid var(--mi-border);border-radius:8px;padding:8px 12px;background:var(--mi-bg);color:var(--mi-text);font:inherit;font-size:13px}
+.mi-check{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--mi-muted);cursor:pointer}
+.mi-notify-panel{border-color:color-mix(in srgb,var(--mi-accent) 28%,var(--mi-border))}
+.mi-notify-panel .mi-section-title h2::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mi-accent);margin-right:10px;vertical-align:middle}
+.mi-notify-result{margin-top:6px}
+.mi-status.pending,.mi-status.ready,.mi-status.running{color:#2563a8;background:#edf5ff}
+.mi-status.waiting_card{color:#946000;background:#fff5db}
+.mi-status.added,.mi-status.updated,.mi-status.finished{color:#16814b;background:#e9f8ef}
+.mi-status.exists{color:#46607a;background:#eef3f8}
+.mi-notify-logs{margin-top:16px}
+.mi-request-list{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.mi-request-list li{border:1px solid var(--mi-border);border-left:3px solid #16814b;border-radius:10px;padding:10px 12px;background:var(--mi-bg)}
+.mi-request-list li.bad{border-left-color:#b1273e}
+.mi-request-list header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px}
+.mi-request-list header strong{font-family:monospace;font-weight:600;word-break:break-all}
+.mi-request-list header span{color:var(--mi-muted);white-space:nowrap}
+.mi-request-list details{margin-top:8px;font-size:12px}
+.mi-request-list summary{cursor:pointer;color:var(--mi-muted)}
+.mi-request-list pre{white-space:pre-wrap;word-break:break-word;max-height:260px;overflow:auto;margin:6px 0 0;padding:10px;border-radius:8px;background:var(--mi-page);font-size:11.5px}
+html.dark .mi-status.pending,html.dark .mi-status.ready,html.dark .mi-status.running,[data-theme=dark] .mi-status.pending{background:#16324f;color:#9cc6f5}
+html.dark .mi-status.added,html.dark .mi-status.updated,html.dark .mi-status.finished,[data-theme=dark] .mi-status.added{background:#123a27;color:#8fe0b2}
+html.dark .mi-status.waiting_card,[data-theme=dark] .mi-status.waiting_card{background:#3d3010;color:#f2cb72}
+html.dark .mi-status.exists,[data-theme=dark] .mi-status.exists{background:#253241;color:#b5c3d3}
+@media (max-width:900px){.mass-issuance-page .mi-premium-tabs{width:100%}}
