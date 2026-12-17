@@ -8,7 +8,7 @@
 (function () {
   'use strict';
   if (window.__activWinter) return;
-  var DEFAULTS = { enabled: true, intensity: 1, caps: true }; // global defaults
+  var DEFAULTS = { enabled: true, intensity: 1, caps: true, scene: false }; // global defaults: snow only, wallpaper and colours untouched
   var KEY = 'activ-winter-settings';
   var LEVELS = [{ v: 0, l: 'Выкл' }, { v: 0.5, l: 'Слабый' }, { v: 1, l: 'Обычный' }, { v: 1.6, l: 'Сильный' }];
   var root = document.documentElement, reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -323,13 +323,14 @@
   var menuButton = null, menu = null;
   function save(next) {
     settings = Object.assign({}, settings, next);
-    try { localStorage.setItem(KEY, JSON.stringify({ enabled: settings.enabled, intensity: settings.intensity, caps: settings.caps })); } catch (e) {}
+    try { localStorage.setItem(KEY, JSON.stringify({ enabled: settings.enabled, intensity: settings.intensity, caps: settings.caps, scene: settings.scene })); } catch (e) {}
     apply(); renderMenu();
   }
   function controlsHTML() {
     return '<label class="activ-winter-row"><span>Включено</span><input type="checkbox" data-k="enabled"' + (settings.enabled ? ' checked' : '') + '></label>' +
       '<div class="activ-winter-row activ-winter-col"><span>Снегопад</span><div class="activ-winter-seg" role="radiogroup" aria-label="Снегопад">' + LEVELS.map(function (l) { return '<button type="button" role="radio" aria-checked="' + (settings.intensity === l.v) + '" data-v="' + l.v + '"' + (settings.enabled ? '' : ' disabled') + '>' + l.l + '</button>'; }).join('') + '</div></div>' +
       '<label class="activ-winter-row"><span>Сугробы на блоках</span><input type="checkbox" data-k="caps"' + (settings.caps ? ' checked' : '') + (settings.enabled ? '' : ' disabled') + '></label>' +
+      '<label class="activ-winter-row"><span>Зимний фон и красные акценты<small class="activ-winter-hint">вместо своей картинки и цветов</small></span><input type="checkbox" data-k="scene"' + (settings.scene ? ' checked' : '') + (settings.enabled ? '' : ' disabled') + '></label>' +
       (reduced.matches ? '<p class="activ-winter-note">В системе включено уменьшение движения: снегопад не анимируется.</p>' : '');
   }
   function renderMenu() {
@@ -349,7 +350,7 @@
     if (card && card.parentElement === grid && (!last || card.previousElementSibling === last)) return;
     if (!card) {
       card = document.createElement('section'); card.className = 'settings-card settings-card--wide activ-winter-settings';
-      card.innerHTML = '<div class="settings-card__title">' + ICON + '<div><h2>Зимнее оформление</h2><p>Снегопад, сугробы на блоках и зимний фон. Можно ослабить или выключить и вернуть свои цвета.</p></div></div><div class="activ-winter-controls"></div>';
+      card.innerHTML = '<div class="settings-card__title">' + ICON + '<div><h2>Зимнее оформление</h2><p>Снегопад и сугробы на блоках. Ваш фон и цвета не меняются; зимний фон можно включить отдельно.</p></div></div><div class="activ-winter-controls"></div>';
       bindControls(card);
     }
     if (last) last.after(card); else grid.appendChild(card);
@@ -372,7 +373,9 @@
   }
   function apply() {
     root.classList.toggle('activ-winter', !!settings.enabled);
-    if (settings.enabled) { ensureCity(); start(); kick(); } else stop(false);
+    root.classList.toggle('activ-winter-scene', !!(settings.enabled && settings.scene));
+    if (settings.enabled && settings.scene) ensureCity();
+    if (settings.enabled) { start(); kick(); } else stop(false);
   }
   function init() {
     placeButton(); placeCard(); apply();
