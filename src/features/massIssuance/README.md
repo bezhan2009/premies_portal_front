@@ -15,6 +15,14 @@ this folder with esbuild and swaps it into the live bundle in place of
   («Установить SMS и 3DS») or from an uploaded file (ID карты + Телефон).
   The backend waits up to 30 min for cards that are not yet in processing
   and stores every processing request/response (shown under «Запросы»).
+- `NameCorrection.jsx` — rows Colvir refused because of the name (CR-00702): the
+  name is corrected in the list and the card is issued on the open account
+  (abs_service `POST …/items/:id/card-holder`). The Tajik letters are replaced as a
+  suggestion, nothing is sent without the employee.
+- `ActivationPanel.jsx` — «Активировать все карты» (go-backend `/card-activations`,
+  roles 44 and 51). The button appears when every issued card is known to
+  processing; the activation runs on the server and repeats temporary refusals.
+- `mass-cards.css` — styles of these two blocks.
 - `mass-notify.css` — styles for the new parts (served as an addon stylesheet).
 - `fields.json` — field schema for the «Картотека» template.
 

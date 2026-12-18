@@ -7,3 +7,6 @@ attempt had already moved money to the loan account, the first step shows
 
 `productionPatch.mjs` — exact replacements for the window, which exists only in the
 production bundle.
+
+`AccountSelect.jsx`, `account-select.css`, `flags/` — the account picker with
+flags, names and balances, the same look as `AccountSelector` of the internet banking.
