@@ -17,3 +17,39 @@ export const replacements = [
 ];
 // Every reset of the modal also forgets the edited name (two places).
 export const resets = { count: 2, from: 'cardOpeningVersion.current++; H(null)', to: 'cardOpeningVersion.current++; setHolderEdit(null); H(null)' };
+
+// Second step, on top of the replacements above (release card-name-fix): the
+// same field after Colvir refused the name (CR-00702). `can_correct_card_holder`
+// comes from abs_service; the card is registered again on the open account.
+const button = `(M == null ? void 0 : M.status) === "awaiting_account" && jsxRuntimeExports.jsx(Button$2, {`;
+const field = `M.status === "awaiting_account" && jsxRuntimeExports.jsx(CardHolder.default, { value: holderValue, original: holderOriginal, disabled: se, onChange: setHolderEdit }),`;
+export const correctionReplacements = [
+  ['correction api', 'selectCardAccount = async (i, u, d, holder) =>',
+    'correctCardHolder = async (i, u, holder) => (await apiClientABS_Frontovik.post(`${path(i)}/${encodeURIComponent(u)}/card-holder`, { card_holder: holder }, options)).data, selectCardAccount = async (i, u, d, holder) =>'],
+  ['shown name', 'holderOriginal = (M && M.client && M.client.card_holder) || "", holderValue = holderEdit === null ? holderOriginal : holderEdit,',
+    'holderFix = !!(M && M.can_correct_card_holder), holderOriginal = (M && M.client && M.client.card_holder) || "", holderValue = holderEdit === null ? holderFix && M.card_holder || holderOriginal : holderEdit,'],
+  ['correction handler', '    }, jt = async () => {\n      var _a2, _b2;\n      if (!(le.current || !M)) {', `    }, fixHolder = async () => {
+      if (le.current || !holderFix) return;
+      le.current = true, fe(true), he("");
+      try {
+        const job = await correctCardHolder(p, je, holderName);
+        __activAudit.log({ action: "Изменено ФИО на карте", client_name: (M.client && M.client.name) || "", details: \`client=\${p} Заявка \${je}: АБС отклонила «\${M.card_holder || holderOriginal}», на карте «\${holderName}»\` });
+        Se(job);
+      } catch (it) {
+        ue.current && he(errorText(it)), await ke();
+      } finally {
+        le.current = false, ue.current && fe(false);
+      }
+    }, jt = async () => {
+      var _a2, _b2;
+      if (!(le.current || !M)) {`],
+  ['correction button', button, `holderFix && jsxRuntimeExports.jsx(Button$2, {
+            type: "primary",
+            loading: se,
+            disabled: !!CardHolder.cardHolderError(holderValue),
+            onClick: fixHolder,
+            children: "Исправить ФИО и выпустить карту"
+          }),
+          ` + button],
+  ['correction field', field, field.replace('M.status === "awaiting_account" &&', '(M.status === "awaiting_account" || holderFix) &&')],
+];
