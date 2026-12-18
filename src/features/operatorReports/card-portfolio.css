@@ -1,0 +1,16 @@
+.card-portfolio{margin:0 0 28px;min-width:0}
+.card-portfolio-heading h2{font-size:23px;line-height:1.3;font-weight:750;margin:0 0 7px;color:var(--atm-text)}
+.card-portfolio-heading p{font-size:14px;color:var(--atm-muted);margin:0}
+.card-portfolio .card-portfolio-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card-portfolio .atm-chart svg{touch-action:pan-y}
+.card-portfolio .atm-chart svg:focus-visible{outline:2px solid #55c6bf;outline-offset:2px}
+html body #root .daily-report-shell .card-portfolio .atm-chart .atm-chart-heading h2{color:#e8fffc!important}
+.card-portfolio-types{border:1px solid var(--atm-border);background:var(--atm-surface);border-radius:13px;padding:18px 20px}
+.card-portfolio-types h3{font-size:16px;font-weight:700;margin:0 0 10px;color:var(--atm-text)}
+.card-portfolio-types ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));column-gap:32px}
+.card-portfolio-types li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--atm-border);font-size:13px;color:var(--atm-text)}
+.card-portfolio-types li span{min-width:0;overflow-wrap:anywhere}
+.card-portfolio-types li b{font-variant-numeric:tabular-nums}
+/* The portal's global heading and list rules are more specific than one class. */
+html body #root .daily-report-shell .card-portfolio .card-portfolio-types h3{color:var(--atm-text)!important;font-size:16px!important}
+html body #root .daily-report-shell .card-portfolio .card-portfolio-types li,html body #root .daily-report-shell .card-portfolio .card-portfolio-types li :is(span,b){font-size:14px!important;line-height:1.5;color:var(--atm-text)!important}

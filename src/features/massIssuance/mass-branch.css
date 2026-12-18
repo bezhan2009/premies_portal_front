@@ -1,0 +1,2 @@
+/* Five fields since the branch was added: three per row on desktop. */
+@media(min-width:1101px){html body .mass-issuance-page .mi-fields{grid-template-columns:repeat(3,minmax(0,1fr))}}

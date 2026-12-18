@@ -15,6 +15,10 @@ this folder with esbuild and swaps it into the live bundle in place of
   («Установить SMS и 3DS») or from an uploaded file (ID карты + Телефон).
   The backend waits up to 30 min for cards that are not yet in processing
   and stores every processing request/response (shown under «Запросы»).
+- Branch («Филиал») is mandatory for cards and applies to the whole file. The list
+  comes from `/bulk-issuance/cards/capabilities` (`branches`); abs_service sends the
+  choice as `client/department` (SCA and card) and `scaDep` (card).
+- `mass-branch.css` — layout of the five upload fields (addon stylesheet).
 - `mass-notify.css` — styles for the new parts (served as an addon stylesheet).
 - `fields.json` — field schema for the «Картотека» template.
 
