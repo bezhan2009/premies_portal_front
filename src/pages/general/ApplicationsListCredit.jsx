@@ -67,6 +67,7 @@ export default function ApplicationsListCredit() {
           query.append("status_id", data?.status);
         const response = await fetch(
           `${backendUrl}/credits${archive ? "/archive" : `?${query.toString()}`}`,
+          { headers: { Authorization: `Bearer ${localStorage.getItem("access_token") || ""}` } },
         );
         const result = await response.json();
         if (res) {

@@ -61,8 +61,8 @@ export default function ApplicationsListDipozit() {
                 if (data?.status)
                     query.append("status_id", data?.status);
 
-                const url = `${backendUrl}deposits${archive ? "/archive" : ""}${query.toString() ? `?${query.toString()}` : ""}`;
-                const response = await fetch(url);
+                const url = `${backendUrl}/deposits${archive ? "/archive" : ""}${query.toString() ? `?${query.toString()}` : ""}`;
+                const response = await fetch(url, { headers: { Authorization: `Bearer ${localStorage.getItem("access_token") || ""}` } });
                 const result = await response.json();
 
                 if (reset) {

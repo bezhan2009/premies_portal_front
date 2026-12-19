@@ -171,6 +171,7 @@ export default function GiftCardCredit({ edit = false }) {
 
             if (edit) {
                 const response = await fetch(`${backendUrl}/credits/${data.ID}`, {
+                    headers: { Authorization: `Bearer ${localStorage.getItem("access_token") || ""}` },
                     method: "PATCH",
                     body: formData,
                 });
@@ -184,6 +185,7 @@ export default function GiftCardCredit({ edit = false }) {
                 alert("Данные успешно сохранены!");
             } else {
                 const response = await fetch(`${backendUrl}/credits`, {
+                    headers: { Authorization: `Bearer ${localStorage.getItem("access_token") || ""}` },
                     method: "POST",
                     body: formData,
                 });

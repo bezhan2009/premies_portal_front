@@ -101,6 +101,21 @@ once(`return await readTelegramResponse(await d(i, {
         headers: { ...u.headers, ...${AUTH} },
         signal: f.signal,`, "telegram");
 
+// Applications, deposits and credits are behind the login gate (gate.conf).
+once("  function LoginPage() {", `  const syncGateCookie = () => {
+    const token = localStorage.getItem("access_token") || "", value = /^[\\w.-]+$/.test(token) ? token : "";
+    if (value === syncGateCookie.last) return;
+    syncGateCookie.last = value;
+    document.cookie = "daily_gate=" + value + "; path=/; SameSite=Strict" + (value ? "" : "; max-age=0");
+  };
+  syncGateCookie(), setInterval(syncGateCookie, 1000), window.addEventListener("auth-session-started", syncGateCookie), window.addEventListener("storage", syncGateCookie);
+  function LoginPage() {`, "gate cookie");
+once('const le = `${pe}deposits${w ? "/archive" : ""}', 'const le = `${pe}/deposits${w ? "/archive" : ""}', "deposits address");
+once("ge = await (await fetch(le)).json();", `ge = await (await fetch(le, { headers: ${AUTH} })).json();`, "deposits list");
+once('fetch(`${ue}/credits${w ? "/archive" : `?${le.toString()}`}`)', 'fetch(`${ue}/credits${w ? "/archive" : `?${le.toString()}`}`, { headers: ' + AUTH + " })", "credits list");
+once('fetch(`${_}/credits/${f.ID}`, {', 'fetch(`${_}/credits/${f.ID}`, {\n            headers: ' + AUTH + ",", "credit edit");
+once('fetch(`${_}/credits`, {', 'fetch(`${_}/credits`, {\n            headers: ' + AUTH + ",", "credit create");
+
 // --- Side menu motion --------------------------------------------------------
 once("  function Sidebar(", `  const MENU_FOLD = { initial: { opacity: 0, height: 0 }, animate: { opacity: 1, height: "auto" }, exit: { opacity: 0, height: 0 }, transition: { duration: 0.2, ease: [0.2, 0.8, 0.2, 1] } };
   const navHighlight = () => jsxRuntimeExports.jsx(motion.span, { "aria-hidden": "true", className: "nav-active-highlight", layoutId: "daily-nav-active", transition: { type: "spring", stiffness: 420, damping: 34 } }, "highlight");

@@ -6,6 +6,9 @@ import './styles/index.scss';
 // (snow and snow caps; own wallpaper and colours are kept, winter wallpaper is opt-in). Both cover the login page too.
 import './utils/activAudit.js';
 import './components/general/winter.js';
+import { startGateCookie } from './api/gateCookie.js';
+
+startGateCookie();
 
 
 ReactDOM.createRoot(document.getElementById('root')).render(
