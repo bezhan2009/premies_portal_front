@@ -1,0 +1,21 @@
+/* Side menu motion after SmartVision: the panel slides open and closed while its
+ * contents glide and fade, groups fold and the highlight slides. Look, size and
+ * the fully hidden closed state stay as they were.
+ * Plain CSS: production ships this same file as an addon. */
+@media (min-width:769px){
+  .dashboard-container .sidebar{transition:width .3s cubic-bezier(.22,1,.36,1),min-width .3s cubic-bezier(.22,1,.36,1),padding .3s cubic-bezier(.22,1,.36,1),visibility 0s}
+  .dashboard-container .sidebar.collapsed{display:flex!important;opacity:1;transition-delay:0s,0s,0s,.3s}
+  /* A fixed inner width: text does not re-wrap while the panel changes width. */
+  .dashboard-container .sidebar>*{width:243px;min-width:243px;transition:transform .3s cubic-bezier(.22,1,.36,1),opacity .15s ease-out}
+  .dashboard-container .sidebar.collapsed>*{opacity:0;transform:translateX(-36px)}
+}
+.sub-menu-fold{overflow:hidden}
+.sub-menu-fold>.sub-menu{animation:none;opacity:1}
+.nav-links a.active{isolation:isolate}
+html .dashboard-container .sidebar .nav-links a.active:has(>.nav-active-highlight){overflow:visible;background:transparent!important;box-shadow:none}
+.nav-links a.active>.ripple-effect{display:none}
+.nav-active-highlight{position:absolute;inset:0;z-index:-1;border-radius:inherit;background:rgba(var(--primary-rgb),.09);box-shadow:inset 3px 0 0 var(--primary-color);pointer-events:none}
+.sub-link>.nav-active-highlight{box-shadow:none}
+@media (prefers-reduced-motion:reduce){
+  .dashboard-container .sidebar,.dashboard-container .sidebar>*{transition:none!important}
+}

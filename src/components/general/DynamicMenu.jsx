@@ -71,8 +71,28 @@ import useChatStore from "../../store/useChatStore.js";
 import useNavigationStore from "../../store/useNavigationStore.js";
 import useNotificationStore from "../../store/useNotificationStore.js";
 import { Tooltip, Dropdown, Menu, Input } from "antd";
+import { AnimatePresence, motion as Motion } from "framer-motion";
 
-export default function Sidebar({ activeLink = "reports", isOpen, toggle }) {
+// Motion of the SmartVision menu: folding groups and a highlight that slides.
+const MENU_FOLD = {
+    initial: { opacity: 0, height: 0 },
+    animate: { opacity: 1, height: "auto" },
+    exit: { opacity: 0, height: 0 },
+    transition: { duration: 0.2, ease: [0.2, 0.8, 0.2, 1] },
+};
+const ActiveHighlight = () => (
+    <Motion.span
+        aria-hidden="true"
+        className="nav-active-highlight"
+        layoutId="daily-nav-active"
+        transition={{ type: "spring", stiffness: 420, damping: 34 }}
+    />
+);
+
+export default function Sidebar({ activeLink = "reports", isOpen: menuOpen, toggle }) {
+    // A closed menu is fully hidden, so it keeps its contents: they can then
+    // slide out with the panel instead of vanishing at once (MenuMotion.scss).
+    const isOpen = true;
     const navigate = useNavigate();
     const [displayName, setDisplayName] = useState(
         localStorage.getItem("full_name") || localStorage.getItem("username") || "Неизвестное имя"
@@ -1239,7 +1259,8 @@ export default function Sidebar({ activeLink = "reports", isOpen, toggle }) {
                 />
             )}
             <aside
-                className={`sidebar ${isOpen ? "open" : "collapsed"}`}
+                className={`sidebar ${menuOpen ? "open" : "collapsed"}`}
+                inert={!menuOpen}
                 style={sidebarStyle}
             >
 
@@ -1287,7 +1308,9 @@ export default function Sidebar({ activeLink = "reports", isOpen, toggle }) {
                                             </span>
                                         )}
                                     </button>
+                                    <AnimatePresence initial={false}>
                                     {isDropdownOpen && isOpen && (
+                                        <Motion.div key="group" className="sub-menu-fold" {...MENU_FOLD}>
                                         <div className="sub-menu">
                                             {link.children.map((child) => (
                                                 <Link
@@ -1301,12 +1324,15 @@ export default function Sidebar({ activeLink = "reports", isOpen, toggle }) {
                                                         handleLinkClick();
                                                     }}
                                                 >
+                                                    {child.key === activeLink && <ActiveHighlight />}
                                                     {child.icon && <child.icon size={18} style={{ marginRight: '10px' }} />}
                                                     {child.name}
                                                 </Link>
                                             ))}
                                         </div>
+                                        </Motion.div>
                                     )}
+                                    </AnimatePresence>
                                 </div>
                             );
 
@@ -1362,6 +1388,7 @@ export default function Sidebar({ activeLink = "reports", isOpen, toggle }) {
                                     }
                                 }}
                             >
+                                {link.key === activeLink && <ActiveHighlight />}
                                 {link.icon && <link.icon size={20} style={{ marginRight: isOpen ? '12px' : '0' }} />}
                                 {isOpen && link.name}
                                 {link.hasNotification && (

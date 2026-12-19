@@ -1,0 +1,52 @@
+/* Login page after SmartVision: star horizon on the left, form on the right.
+ * Plain CSS: production ships this same file as an addon. The page keeps its own
+ * dark look; wallpapers and themes of the work pages are untouched. */
+html .login-wrapper.daily-login.lh{box-sizing:border-box;display:grid;min-height:100vh;min-height:100svh;padding:40px 20px;background:#111112!important;color:#f4f4f5;font-family:"Segoe UI",Inter,system-ui,sans-serif}
+html .login-wrapper.daily-login.lh::before,html .login-wrapper.daily-login.lh::after{display:none!important}
+.lh *{box-sizing:border-box}
+html .daily-login.lh .login-card.lh-card{display:grid;grid-template-columns:.9fr 1.1fr;width:100%;max-width:940px;margin:auto;padding:0;border-radius:24px;border:1px solid rgba(255,255,255,.1);background:#171718;color:#f4f4f5;box-shadow:0 25px 50px -12px rgba(0,0,0,.5);backdrop-filter:none;-webkit-backdrop-filter:none}
+.lh-scene{position:relative;display:flex;flex-direction:column;min-height:650px;padding:40px;overflow:hidden;border-radius:24px 0 0 24px;border-right:1px solid rgba(255,255,255,.1);background:#090a0b}
+.lh-brand{font-size:20px;font-weight:700;letter-spacing:.02em;color:#fff}
+.lh-sky{position:relative;flex:1;min-height:180px;margin:4px -40px}
+.lh-horizon{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;background:radial-gradient(ellipse at 50% 39%,rgba(255,255,255,.047),transparent 70%);-webkit-mask-image:linear-gradient(transparent,#000 17%,#000 75%,transparent);mask-image:linear-gradient(transparent,#000 17%,#000 75%,transparent)}
+.lh-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;border:1px solid rgba(110,231,183,.15);background:rgba(110,231,183,.1);color:#a7f3d0;font-size:12px}
+.lh-about h2{max-width:384px;margin:20px 0 0;font-size:30px;font-weight:600;line-height:1.25;color:#fff;text-wrap:balance}
+.lh-about p{max-width:384px;margin:16px 0 0;font-size:14px;line-height:1.7;color:#a1a1aa}
+.lh-form{display:flex;flex-direction:column;justify-content:center;min-width:0;margin:0;padding:48px;animation:lh-form-in .2s ease-out both}
+.lh-form h1{margin:0;font-size:24px;font-weight:600;line-height:1.3;color:#fff}
+.lh-lead{margin:8px 0 36px;font-size:14px;line-height:1.7;color:#a1a1aa}
+.lh-label{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:13px;font-weight:400;color:#d4d4d8}
+.lh-label svg{color:#71717a}
+.lh-password{position:relative;display:block}
+html .daily-login.lh :is(#daily-login-username,#daily-login-password){display:block;width:100%;height:48px;margin:0 0 16px;padding:0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.1)!important;background:#202021!important;color:#f4f4f5!important;font:inherit;font-size:15px;outline:none;box-shadow:none;color-scheme:dark;transition:border-color .15s,background-color .15s}
+html .daily-login.lh :is(#daily-login-username,#daily-login-password)::placeholder{color:#8b8b94!important;opacity:1}
+html .daily-login.lh :is(#daily-login-username,#daily-login-password):focus{border-color:rgba(255,255,255,.45)!important;background:#232324!important}
+html .daily-login.lh :is(#daily-login-username,#daily-login-password):disabled{opacity:.6}
+/* Keep saved logins readable on the dark form. */
+html .daily-login.lh :is(#daily-login-username,#daily-login-password):-webkit-autofill{-webkit-text-fill-color:#f4f4f5;box-shadow:0 0 0 48px #202021 inset;caret-color:#f4f4f5}
+html .daily-login.lh #daily-login-password{padding-right:52px}
+.lh-eye{position:absolute;right:8px;top:8px;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:8px;background:transparent;color:#a1a1aa;cursor:pointer;transition:background-color .15s,color .15s}
+.lh-eye:hover{background:rgba(255,255,255,.06);color:#f4f4f5}
+.lh-error{min-height:40px;margin:0;padding-top:4px;font-size:14px;line-height:1.45;color:#fda4af}
+.lh-submit{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;padding:12px;border:0;border-radius:12px;background:#f4f4f5;color:#09090b;font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:background-color .15s}
+.lh-submit:hover{background:#fff}
+.lh-submit:disabled{cursor:wait;opacity:.6}
+.lh-submit svg{transition:transform .2s cubic-bezier(.22,1,.36,1)}
+.lh-submit:hover svg{transform:translateX(3px)}
+.lh-eye:focus-visible,.lh-submit:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.lh-spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(9,9,11,.25);border-top-color:#09090b;animation:lh-spin .8s linear infinite}
+.lh-foot{margin:28px 0 0;text-align:center;font-size:12px;color:#8b8b94}
+@keyframes lh-form-in{from{opacity:0;transform:translateY(10px)}}
+@keyframes lh-spin{to{transform:rotate(360deg)}}
+@media (max-width:1023px){
+  html .login-wrapper.daily-login.lh{padding:24px 16px}
+  html .daily-login.lh .login-card.lh-card{grid-template-columns:minmax(0,1fr);max-width:520px}
+  .lh-scene{min-height:0;height:clamp(130px,23svh,190px);padding:0;border-right:0;border-radius:24px 24px 0 0}
+  .lh-brand{position:absolute;z-index:1;left:0;right:0;bottom:8px;text-align:center}
+  .lh-sky{min-height:0;margin:0 0 24px}
+  .lh-about{display:none}
+  .lh-form{padding:24px}
+  .lh-lead{margin-bottom:24px}
+  html .daily-login.lh :is(#daily-login-username,#daily-login-password){font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.lh-form{animation:none}.lh-submit svg{transition:none}}
