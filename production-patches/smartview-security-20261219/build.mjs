@@ -1,4 +1,4 @@
-// Applies the SmartVision login/menu and the closed core-banking passthrough to
+// Applies the SmartVision menu motion and the closed core-banking passthrough to
 // the live bundle. Usage: node build.mjs <live-dir> <out-dir> <node_modules>
 // Every replacement must match exactly once, otherwise nothing is written.
 import { createRequire } from "node:module";
@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 
 const [live, out, modules] = process.argv.slice(2).map((p) => path.resolve(p));
 const require = createRequire(path.join(modules, "x.js"));
-const esbuild = require("esbuild"), acorn = require("acorn");
+const acorn = require("acorn");
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const sha = (b) => createHash("sha256").update(b).digest("hex");
 const ascii = (s) => s.replace(/[^\x00-\x7f]/g, (c) => "\\u" + c.charCodeAt(0).toString(16).toUpperCase().padStart(4, "0"));
@@ -41,22 +41,8 @@ const whole = (head, to, name) => { // replaces one whole function declaration
 const API = "http://10.65.10.20:7575";
 const AUTH = '{ Authorization: `Bearer ${localStorage.getItem("access_token") || ""}` }';
 
-// --- Login page -----------------------------------------------------------
-const view = esbuild.buildSync({
-  entryPoints: [path.join(repo, "src/features/login/LoginView.jsx")], bundle: true, write: false, format: "cjs", target: "es2020",
-  jsx: "transform", external: ["react"], charset: "ascii", minify: true, define: { "process.env.NODE_ENV": '"production"' },
-}).outputFiles[0].text;
+// --- Login page: unchanged, but tokens are no longer printed to the console ---
 once('        console.log("Logged in:", _);\n', "", "token log");
-block("  function LoginPage() {", "jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {", `jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
-      children: [
-        jsxRuntimeExports.jsx(HelmetExport, { children: jsxRuntimeExports.jsx("title", { children: "${ascii("Логин")}" }) }),
-        jsxRuntimeExports.jsx(DailyLoginView, { username: i, password: d, error: p, loading: h, showPassword: v, onUsername: u, onPassword: f, onTogglePassword: S, onSubmit: w })
-      ]
-    })`, "login view");
-once("  function LoginPage() {", `  const DailyLoginView = (() => { const module = { exports: {} }, exports = module.exports, require = (name) => { if (name === "react") return reactExports; throw new Error(name); };
-${view}
-  return module.exports.default; })();
-  function LoginPage() {`, "login module");
 
 // --- Core banking reads go through the portal backend ----------------------
 whole("async function fetchConversionRates(", `async function readColvir(path) {
@@ -149,7 +135,7 @@ const files = {};
 const put = (name, data) => { const b = Buffer.from(data); fs.writeFileSync(path.join(out, name), b); files[name] = sha(b); };
 const main = `index-smartview-${sha(js).slice(0, 12)}.js`;
 put("assets/" + main, js);
-const css = ["MenuMotion", "LoginHorizon"].map((n) => fs.readFileSync(path.join(repo, `src/styles/components/${n}.scss`), "utf8").replace(/\r\n/g, "\n")).join("\n");
+const css = ["MenuMotion"].map((n) => fs.readFileSync(path.join(repo, `src/styles/components/${n}.scss`), "utf8").replace(/\r\n/g, "\n")).join("\n");
 const style = `smartview-${sha(css).slice(0, 12)}.css`;
 put("assets/" + style, css);
 let html = beforeHTML.toString("utf8");
