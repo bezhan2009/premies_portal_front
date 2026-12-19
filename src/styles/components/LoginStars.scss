@@ -1,0 +1,12 @@
+/* Star horizon (SmartVision) behind the login card, in place of the wallpaper.
+ * The card and the wallpaper of the work pages are not touched.
+ * Plain CSS: production ships this same file as an addon. */
+html .login-wrapper:has(>.login-stars){position:relative;isolation:isolate;background:linear-gradient(180deg,#f7f9fc,#e6ebf3)!important}
+html:is(.dark,[data-theme=dark]) .login-wrapper:has(>.login-stars){background:#0b0c0e!important}
+html .login-wrapper:has(>.login-stars)::before,html .login-wrapper:has(>.login-stars)::after{display:none!important}
+.login-stars{position:fixed;inset:0;z-index:-1;pointer-events:none}
+html:is(.dark,[data-theme=dark]) .login-stars{background:radial-gradient(ellipse at 50% 39%,rgba(255,255,255,.07),transparent 70%)}
+/* Lifted, so the crest of the arc shows above the card. */
+.login-stars canvas{position:absolute;left:0;top:-19%;display:block;width:100%;height:112%}
+/* The card is see-through; over the dark sky it would turn muddy. */
+html:is(.dark,[data-theme=dark]) .login-wrapper:has(>.login-stars) .login-card{background:rgba(var(--ui-surface-rgb,255,255,255),.95)!important;box-shadow:0 24px 60px rgba(0,0,0,.45)!important}

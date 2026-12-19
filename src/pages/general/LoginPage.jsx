@@ -5,6 +5,7 @@ import Spinner from "../../components/Spinner";
 import { login } from "../../api/auth";
 import { FaEye, FaEyeSlash, FaSpinner } from "react-icons/fa";
 import { Helmet } from "react-helmet";
+import LoginStars from "../../features/login/LoginStars.jsx";
 import { getV2Token } from "../../api/getV2Token";
 
 // Константа для времени автоматического выхода (30 минут в миллисекундах)
@@ -184,7 +185,8 @@ export default function LoginPage() {
             <Helmet>
                 <title>Логин</title>
             </Helmet>
-            <div className="login-wrapper">
+            <div className="login-wrapper" data-login-surface>
+                <LoginStars />
                 <div className="login-content">
                     {/* Bank branding */}
                     <div className="login-header">

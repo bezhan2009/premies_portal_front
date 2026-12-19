@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 
 const [live, out, modules] = process.argv.slice(2).map((p) => path.resolve(p));
 const require = createRequire(path.join(modules, "x.js"));
-const acorn = require("acorn");
+const esbuild = require("esbuild"), acorn = require("acorn");
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const sha = (b) => createHash("sha256").update(b).digest("hex");
 const ascii = (s) => s.replace(/[^\x00-\x7f]/g, (c) => "\\u" + c.charCodeAt(0).toString(16).toUpperCase().padStart(4, "0"));
@@ -41,8 +41,25 @@ const whole = (head, to, name) => { // replaces one whole function declaration
 const API = "http://10.65.10.20:7575";
 const AUTH = '{ Authorization: `Bearer ${localStorage.getItem("access_token") || ""}` }';
 
-// --- Login page: unchanged, but tokens are no longer printed to the console ---
+// --- Login page: same card, stars behind it, tokens no longer printed ---
 once('        console.log("Logged in:", _);\n', "", "token log");
+
+{
+  const stars = esbuild.buildSync({
+    entryPoints: [path.join(repo, "src/features/login/LoginStars.jsx")], bundle: true, write: false, format: "cjs", target: "es2020",
+    jsx: "transform", external: ["react"], charset: "ascii", minify: true, define: { "process.env.NODE_ENV": '"production"' },
+  }).outputFiles[0].text;
+  const head = 'className: "login-wrapper daily-login",\n          children: ';
+  if (js.split(head).length !== 2) throw new Error("login wrapper");
+  const start = js.indexOf(head) + head.length;
+  const card = acorn.parseExpressionAt(js, start, { ecmaVersion: "latest" });
+  js = js.slice(0, start) + '[jsxRuntimeExports.jsx(LoginStars, {}, "stars"), jsxRuntimeExports.jsx(reactExports.Fragment, { children: ' + js.slice(start, card.end) + ' }, "card")]' + js.slice(card.end);
+  once(head, '"data-login-surface": true, ' + head, "login surface");
+  once("  function LoginPage() {", `  const LoginStars = (() => { const module = { exports: {} }, exports = module.exports, require = (name) => { if (name === "react") return reactExports; throw new Error(name); };
+${stars}
+  return module.exports.default; })();
+  function LoginPage() {`, "stars module");
+}
 
 // --- Core banking reads go through the portal backend ----------------------
 whole("async function fetchConversionRates(", `async function readColvir(path) {
@@ -135,7 +152,7 @@ const files = {};
 const put = (name, data) => { const b = Buffer.from(data); fs.writeFileSync(path.join(out, name), b); files[name] = sha(b); };
 const main = `index-smartview-${sha(js).slice(0, 12)}.js`;
 put("assets/" + main, js);
-const css = ["MenuMotion"].map((n) => fs.readFileSync(path.join(repo, `src/styles/components/${n}.scss`), "utf8").replace(/\r\n/g, "\n")).join("\n");
+const css = ["MenuMotion", "LoginStars"].map((n) => fs.readFileSync(path.join(repo, `src/styles/components/${n}.scss`), "utf8").replace(/\r\n/g, "\n")).join("\n");
 const style = `smartview-${sha(css).slice(0, 12)}.css`;
 put("assets/" + style, css);
 let html = beforeHTML.toString("utf8");
