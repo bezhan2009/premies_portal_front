@@ -41,10 +41,10 @@ export function exportWorkbook(view,kind,fields=initialFields){
  const book=XLSX.utils.book_new(),sheet=XLSX.utils.json_to_sheet(output);sheet['!cols']=Object.keys(output[0]||{}).map(key=>({wch:key.includes('ошибка')?60:26}));XLSX.utils.book_append_sheet(book,sheet,'Результаты');return book;
 }
 const sections=[
- {key:'clients',href:'/mass-issuance/clients',label:'Картотека',role:17,title:'Картотека',text:'Открытие картотек клиентов из Excel'},
- {key:'cards',href:'/mass-issuance/cards',label:'Карты',role:44,title:'Карты',text:'Выпуск карт для списка клиентов с единым продуктом'},
- {key:'history',href:'/mass-issuance/history',label:'История выпусков',role:44,title:'История выпусков',text:'Массовые выпуски карт и открытые по ним карты'},
- {key:'notifications',href:'/mass-issuance/notifications',label:'Уведомления',role:44,title:'Уведомления',text:'Массовая установка SMS-уведомлений и 3-D Secure по ID карты и телефону'}];
+ {key:'clients',href:'/mass-issuance/clients',label:'Картотека',role:60,title:'Картотека',text:'Открытие картотек клиентов из Excel'},
+ {key:'cards',href:'/mass-issuance/cards',label:'Карты',role:60,title:'Карты',text:'Выпуск карт для списка клиентов с единым продуктом'},
+ {key:'history',href:'/mass-issuance/history',label:'История выпусков',role:60,title:'История выпусков',text:'Массовые выпуски карт и открытые по ним карты'},
+ {key:'notifications',href:'/mass-issuance/notifications',label:'Уведомления',role:60,title:'Уведомления',text:'Массовая установка SMS-уведомлений и 3-D Secure по ID карты и телефону'}];
 const roleIDs=()=>{try{return JSON.parse(localStorage.getItem('role_ids')||'[]').map(Number)}catch{return[]}};
 // Switch sections in place like the Премии tabs: the router follows popstate.
 function go(e,href){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();if(window.location.pathname===href)return;window.history.pushState({usr:null,key:Math.random().toString(36).slice(2,10),idx:(window.history.state?.idx??0)+1},'',href);window.dispatchEvent(new PopStateEvent('popstate',{state:window.history.state}))}

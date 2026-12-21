@@ -34,3 +34,10 @@ Related app-level modules (imported from `src/main.jsx`):
 card opening for a client and its result, dossier creation) and
 `src/components/general/winter.js` + `src/styles/components/Winter.scss`
 (winter theme with a per-user switch in the header and on /settings).
+
+## Access (since atm-interval-20261221)
+
+The whole section is behind its own role 60 «Массовый выпуск» (menu, the four
+routes, go-backend and abs_service). Roles 17 and 44 alone no longer open it;
+mass activation needs roles 60 and 51. The production bundle patch for the menu,
+the routes and the ATM page texts is `deploy/atm-interval-20261221/make_frontend.py`.
