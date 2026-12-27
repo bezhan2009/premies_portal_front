@@ -1,0 +1,8 @@
+.next/
+out/
+public/daily-*.css
+public/winter-*.js
+generated.json
+private/
+generated/
+__pycache__/

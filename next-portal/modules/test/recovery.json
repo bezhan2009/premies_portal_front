@@ -1,0 +1,492 @@
+{
+  "LoginPage": {
+    "bytes": 13479,
+    "sha256": "32be88b83c1f368b786cdee44caa47b7fff338ca45213d7771a939c96cc2eec8",
+    "sync": true
+  },
+  "RequireAuth": {
+    "bytes": 305,
+    "sha256": "6db6bddd1d76f0412ee5fa102a10d3a8bdd3b6798e419caf5e82963c4534864c",
+    "sync": true
+  },
+  "RequireRole": {
+    "bytes": 908,
+    "sha256": "6c1f789d2585cc5226e5d0e23d054c23e3a1cb38f1eba7fc76d3a1052befc94f",
+    "sync": true
+  },
+  "RegisterPage": {
+    "bytes": 14318,
+    "sha256": "2a45a31efc02ec76bf3448836b3988594e0937b546b76803fa7e5b1caf091bb0",
+    "sync": false
+  },
+  "MainLayout": {
+    "bytes": 12659,
+    "sha256": "d990200d634490649b0f13ebf62c6c9001305501c93c4a97899757d20b540179",
+    "sync": true
+  },
+  "RedirectDashboard": {
+    "bytes": 2813,
+    "sha256": "97c1e358a1f52889aa63ffed02b0ddf701e688bf0dd15480c347d57797fd3729",
+    "sync": true
+  },
+  "DashboardAgentKB": {
+    "bytes": 438,
+    "sha256": "b920c49248427a94ba1914316e5f73e5b7d46d68d1b3b99dafbf08cec69c6bd5",
+    "sync": false
+  },
+  "FeedbackPage": {
+    "bytes": 193909,
+    "sha256": "3bc0fa67515ae7f02df056f668de50d87d94761fe31b6305b2f03fa0e7d2992c",
+    "sync": false
+  },
+  "SubmitFeedbackPage": {
+    "bytes": 15596,
+    "sha256": "bdb36e42d95a1c91684ecd3dbb84bcdaf4caa477bf73108c8e8806b5b35410f9",
+    "sync": false
+  },
+  "GroupsPage": {
+    "bytes": 134,
+    "sha256": "022d0dec2f9b886a92c0b0bfbc4a8fa8449a5a86ae42cb0b91f8491bcbf52a72",
+    "sync": false
+  },
+  "SettingsPage": {
+    "bytes": 10487,
+    "sha256": "b4f59b72367eaee4a9cb0d1cb55a999ee01df634c61cea78dec77bf85ee986f1",
+    "sync": false
+  },
+  "LiveWorkflowJoinPage": {
+    "bytes": 3939,
+    "sha256": "cb492bb2d8e17b26a5503150f1a95c7d34318351be8d79548af9c5feadfbed30",
+    "sync": false
+  },
+  "UnderDevelopmentPage": {
+    "bytes": 849,
+    "sha256": "f56a458b6becc9f42e7a5ec02f27c42f1f9c906186fa00781ca7c3aee911f04b",
+    "sync": false
+  },
+  "RequestAccessPage": {
+    "bytes": 46387,
+    "sha256": "064d0ed853d634f28930e236075e88ceaf2217a3bb7696504d97d1f0e68ef1a5",
+    "sync": false
+  },
+  "DashboardOperatorPremies": {
+    "bytes": 433,
+    "sha256": "8cd5866dde7c19dc0b217f4cef38e77c6d16d1c792d0aea464057436a5dcbe00",
+    "sync": false
+  },
+  "DashboardOperatorReports": {
+    "bytes": 416,
+    "sha256": "a260f5b9875a02c170c2843280712f48804099824ac9ed7bd8ab4c33ad0af9d7",
+    "sync": false
+  },
+  "DashboardOperatorDatas": {
+    "bytes": 460,
+    "sha256": "3a5bd98028b71fa245ce64b7e8ef48d88982b1b48d365fcf781a6cbb25690d75",
+    "sync": false
+  },
+  "DashboardOperatorKnowledgeBase": {
+    "bytes": 454,
+    "sha256": "5c51cb607e728c3201688c076c93bf1cf5999c3a303e087e5f3016ea1dccbaeb",
+    "sync": false
+  },
+  "DashboardOperatorTests": {
+    "bytes": 406,
+    "sha256": "66a7ca6310db05597188e025a82447e1f06050113494918fcaee7cac1316ad99",
+    "sync": false
+  },
+  "AccessRequestsPage": {
+    "bytes": 30541,
+    "sha256": "c8c878e14e49455a7279f731932f5c6aaf0603866861de2669d20839e1c26ad4",
+    "sync": false
+  },
+  "UsersPage": {
+    "bytes": 65122,
+    "sha256": "df3a1ae2eee822a77549568ed4d9b35164b29611a2d7d5d8e3572d4c810766e4",
+    "sync": false
+  },
+  "OperatorFeedbackPage": {
+    "bytes": 230626,
+    "sha256": "6714f55e951484ac10b77fd0dc89071d3d390c5c44a6bfd81c0d1051c2de0813",
+    "sync": false
+  },
+  "DocxGenerator": {
+    "bytes": 205184,
+    "sha256": "a2e22b03334410766f3a2da9340ee87ee976dc5cb9066b137f708a9b94ba9075",
+    "sync": true
+  },
+  "StudentCertificatesBulkPage": {
+    "bytes": 34920,
+    "sha256": "843af5bcd03953e328c5e63964af2c5850f852190efa4f46132bc96c6d53ef74",
+    "sync": false
+  },
+  "BulkAbsSearchPage": {
+    "bytes": 29870,
+    "sha256": "9bffb6b3335b131c2eda43514a0ecf4a43e5a84d9b9ab571a71c51ba8d3c668b",
+    "sync": false
+  },
+  "OperatorGroupsPage": {
+    "bytes": 151,
+    "sha256": "a1909cd11d55f5f22e23e38644d78eecd8d1a66e9f64288588207323ee42df08",
+    "sync": false
+  },
+  "RohatABSPage": {
+    "bytes": 23976,
+    "sha256": "ff9603ab42985da1888c565418144c8e976c21fe03ee2ec9cc8a9c09f67af3f6",
+    "sync": false
+  },
+  "DashboardWorkerPremies": {
+    "bytes": 429,
+    "sha256": "515f4c4e9578d920cc652b489903e18a5a08802e2214ba4f8e2dd617868d8bea",
+    "sync": false
+  },
+  "DashboardWorkerCards": {
+    "bytes": 393,
+    "sha256": "0409e58a14dfeac78f6e88b6697d9ee740cdeccd8434bded1c85929f89d15c3e",
+    "sync": false
+  },
+  "DashboardWorkerCredits": {
+    "bytes": 407,
+    "sha256": "fd339b1401b7e915ab5ea1125f721618b2f32fa76b492a51dc1a3a0096641ce2",
+    "sync": false
+  },
+  "DashboardWorkerTests": {
+    "bytes": 402,
+    "sha256": "c7622df5d81dd0c4c808673fb25d9473331e47261f506aded7cf46a0aebaa482",
+    "sync": false
+  },
+  "DashboardWorkerKB": {
+    "bytes": 439,
+    "sha256": "c6d36248a828abc0e227a0ef84055ff447808ae6f20f7837651d7b42dbef0ac7",
+    "sync": false
+  },
+  "DashboardWorkerReports": {
+    "bytes": 411,
+    "sha256": "f3ae015e263a0ad60b1a3815bf2c5121346c73eaf169d5eadca69de2c488a313",
+    "sync": false
+  },
+  "GiftCard": {
+    "bytes": 112599,
+    "sha256": "de5d36e87bd98acad34e36a3eb5c281f0ddc4ea28db8729375ebcaa715e9db81",
+    "sync": false
+  },
+  "MyApplications": {
+    "bytes": 16905,
+    "sha256": "f758ebd694eedae3d79fe64e940a387e5025752ffc36141369953abb1279a27c",
+    "sync": false
+  },
+  "ApplicationsList": {
+    "bytes": 43458,
+    "sha256": "7904509a98c10a4c7fd124fee3628682bcd182c182e3f9e44b8b0ecb5c2f9f55",
+    "sync": false
+  },
+  "GiftCardDipozit": {
+    "bytes": 6356,
+    "sha256": "21bc7e99da2160fe7aca922a3679fa9669429ddc5b5589637894bc43a05ee8a2",
+    "sync": false
+  },
+  "MyApplicationsDipozit": {
+    "bytes": 11621,
+    "sha256": "b5bba83ab21687be95abc5da29b15c6c6cec84ae7191c1a8c6b7d56e3c634c4f",
+    "sync": false
+  },
+  "ApplicationsListDipozit": {
+    "bytes": 17431,
+    "sha256": "d964416c09591630c1525e9ae6f87b9fbc923cbcc2b049f728d42b9337a6fd77",
+    "sync": false
+  },
+  "DashboardDipozitKnowledgeBase": {
+    "bytes": 819,
+    "sha256": "1b9906bf9a94bfdc1c30b3b3d84d1275e01da3cc683989e59dc8ea92225c20a0",
+    "sync": false
+  },
+  "GiftCardCredit": {
+    "bytes": 16223,
+    "sha256": "7bbd0bad661c0577188b3c88dad2ae5137e86b609a8a9e33bbec29b2bef2896b",
+    "sync": false
+  },
+  "ApplicationsListCredit": {
+    "bytes": 18777,
+    "sha256": "7bd2881f43d7f34206d47b9961a5e274dc8f5ff2d3562d349188f35169b8dc55",
+    "sync": false
+  },
+  "DashboardAgentKBCredit": {
+    "bytes": 444,
+    "sha256": "92867b6bc0dfc908e0aa9f3b15e913885df7f7fee34a8de30bfc4ed7c0f7d682",
+    "sync": false
+  },
+  "TransactionsQR": {
+    "bytes": 73073,
+    "sha256": "38712fb5461caec6f13769eb968c668100d7802196342b9dba76371b03a378a3",
+    "sync": false
+  },
+  "DashboardQRKnowledgeBase": {
+    "bytes": 814,
+    "sha256": "ee1e7e1ddfd02b504b8b13b6a037ac82b68d47b4321e5aec2eb530ea4503070e",
+    "sync": false
+  },
+  "AbsWithdrawsList": {
+    "bytes": 34911,
+    "sha256": "95c4646c889dae306e78a508db844c4da4f52cca49ccae69e057c028d2396838",
+    "sync": false
+  },
+  "AbsWithdrawSettings": {
+    "bytes": 13679,
+    "sha256": "660a2faa8613cddb159698803550c2391b4840814c2aee080cb075f44a4280c1",
+    "sync": true
+  },
+  "SendSmsForm": {
+    "bytes": 5343,
+    "sha256": "85af591d2bba59b31755c7e146877736e01303303bd5a982b7148228504b474d",
+    "sync": false
+  },
+  "DashboardAgentSMSKnowledgeBase": {
+    "bytes": 452,
+    "sha256": "a3c913bab22b76738078175a39c47107ede2e51aa0712cfaffe1e31ba49fe3b2",
+    "sync": false
+  },
+  "SMSHistory": {
+    "bytes": 6436,
+    "sha256": "7cce263892275da8e74b9497c0b051d11b208686f55e5326a89676906f82ba0f",
+    "sync": false
+  },
+  "TransactionTypes": {
+    "bytes": 11803,
+    "sha256": "8e9d54dc4c831d08c8667b6c34e3ba9a49ffbd01e96ea6c4ba6d6ff466805f03",
+    "sync": false
+  },
+  "TerminalNames": {
+    "bytes": 20094,
+    "sha256": "a8f65ed9f23bb93955f4d143bb167bf759813d19135501039ccad46b65f3ed71",
+    "sync": false
+  },
+  "EQMSList": {
+    "bytes": 77722,
+    "sha256": "97013b714f1b503fecc5452e1de7e762bf834f36a794a6927bc281299186cd2a",
+    "sync": false
+  },
+  "TableCashbackSettings": {
+    "bytes": 17245,
+    "sha256": "4d45560501eab9f7baf442b165db1d140494b214e0e3f7d8e982de431dbff9d6",
+    "sync": true
+  },
+  "CardCashbackTable": {
+    "bytes": 19601,
+    "sha256": "5c1d3419d53c5d3e995bf43b9f1624cb9997fbfb9186f623a1e0d416a9520432",
+    "sync": true
+  },
+  "CardMonthlyCashbackTable": {
+    "bytes": 6820,
+    "sha256": "c4eb0f66f7e1ebd491d2d471350d80bd102378455d92b7257b33942e5c6dd56f",
+    "sync": true
+  },
+  "QRCashbackTable": {
+    "bytes": 7302,
+    "sha256": "ccb63c47504118a4d04c8976f1719cdcc5bc82348b8988dc8fdc466c7b08b3d0",
+    "sync": true
+  },
+  "PaymentsTable": {
+    "bytes": 8570,
+    "sha256": "ef85dd6c208bf85197f78bfefd1a971fee91f343f104f388289995075017e408",
+    "sync": true
+  },
+  "PVNTransactionsList": {
+    "bytes": 37576,
+    "sha256": "025bdbf17c2f7511a19131e5ad0c5fbd4c36300992ad06ac3445901a022f5da8",
+    "sync": false
+  },
+  "PVNSettings": {
+    "bytes": 9641,
+    "sha256": "cfad4026f0482ea7207818eaa8b867d1a3cec29d74f4ee49bcd96396a86b0dbe",
+    "sync": true
+  },
+  "AgentClientPinManagement": {
+    "bytes": 12991,
+    "sha256": "505b146f6e65648d1fe25c58df5e9074a00fdc68fd75296f3bd710c7b54c3ddf",
+    "sync": true
+  },
+  "ClientChangeApprovals": {
+    "bytes": 12173,
+    "sha256": "142cc393638238ba9f8d9c6e2b522bcd6180ef59013584ad1c19821094d890e4",
+    "sync": false
+  },
+  "DeclineManagementPage": {
+    "bytes": 7737,
+    "sha256": "0d3d04edaf4d7408e8b4ba7b835efaaa8b4e2f10e4034d6294310e3c0eb1a54d",
+    "sync": false
+  },
+  "DashboardChairmanReports": {
+    "bytes": 410,
+    "sha256": "2ead68acd85d7f7deb0063eff6310916cafdcd06d6185746d55387ff20c8c036",
+    "sync": false
+  },
+  "DashboardChairmanKnowledgeBase": {
+    "bytes": 452,
+    "sha256": "1933f6070edce54fef6e38ce023f1947da6493c69b22f6e9cd021ff804950dd0",
+    "sync": false
+  },
+  "FrontovikComplianceRequests": {
+    "bytes": 14442,
+    "sha256": "9aef0b5f8a632702acd6c892c590eb6ffdfb3065e6a9935b48999b52db5a2dab",
+    "sync": false
+  },
+  "DirectorSanctions": {
+    "bytes": 5983,
+    "sha256": "69300a114db94f928689f589012a89e1719816b906597d0631f0929dae83a156",
+    "sync": false
+  },
+  "DashboardDirectorReports": {
+    "bytes": 429,
+    "sha256": "8ed70570af944f399ffb2592b1e35d85855d4b27c2d00d978171975afcfe6a8c",
+    "sync": false
+  },
+  "DashboardDirectorKnowledgeBase": {
+    "bytes": 452,
+    "sha256": "325e49385f7fe9ab5e3e97f94ab3eafe7f0786dcd43a2bf296b8f3205dd3467a",
+    "sync": false
+  },
+  "DashboardFrontovikAbsSearch": {
+    "bytes": 404,
+    "sha256": "15b6c45fbff15e208337e8a46a5eccac653cf5ccdd6b4e78078250e78b6cffd4",
+    "sync": false
+  },
+  "CustomerDirectory": {
+    "bytes": 82715,
+    "sha256": "ea254a3639f3d81c8c9b18e40c7180f1b99547bc3e76892711e6150363a1878d",
+    "sync": false
+  },
+  "DashboardOperatorProcessing": {
+    "bytes": 569,
+    "sha256": "bc831d51255c944cafb2564d557961244821ac766b63b16c2a33f9a995682a07",
+    "sync": false
+  },
+  "DashboardOperatorProcessingTransactions": {
+    "bytes": 534,
+    "sha256": "6f1eaf7c64f4520f14a7fff20eb28dd9071ca4363d7b69313fde29116cf9db06",
+    "sync": false
+  },
+  "DashboardOperatorProcessingTransactionUniversal": {
+    "bytes": 549,
+    "sha256": "9f9691dce07ffb6e0d1edb3ccafcff5f59c6a30d3f69660d60a7c6b8b7fa0d86",
+    "sync": false
+  },
+  "DashboardClientDocuments": {
+    "bytes": 9582,
+    "sha256": "5d7b6bc253ff07402c4186f5790b5f7087487e0de68b45daa1675c8f59676e47",
+    "sync": false
+  },
+  "CardBalance": {
+    "bytes": 16887,
+    "sha256": "47662542e65f8d7bb394a71e0219f1f97b9106df4c44653cc854d53f0ed94da3",
+    "sync": false
+  },
+  "DashboardAccountOperations": {
+    "bytes": 21434,
+    "sha256": "e594c15ff356ff52f4eed5f8d562dc590271dfd2728c4973cbf7bfc4eed266f0",
+    "sync": false
+  },
+  "LogsPage": {
+    "bytes": 10705,
+    "sha256": "d5612d4110df6e99ea29cae05f601fa002414d167f888e125b64a881f3f5c408",
+    "sync": true
+  },
+  "DailyTasksPage": {
+    "bytes": 20792,
+    "sha256": "cc89dc29c81db1f301b608d36793febc18dc58e94172cd7bce5c5fc989f95bae",
+    "sync": true
+  },
+  "MailAgentPage": {
+    "bytes": 14357,
+    "sha256": "a5cf47854258ce2885af1109da53069c55603ead12dce7d3f93aa8b5d56e0908",
+    "sync": false
+  },
+  "AuditLogsPage": {
+    "bytes": 16288,
+    "sha256": "267cb86b6163feeea5f9be5bfe2aafb38f4910326ed44ad77bc2f42ea1c4cc21",
+    "sync": true
+  },
+  "AccountReconciliation": {
+    "bytes": 21689,
+    "sha256": "62eb72b04180f748aca161c21f83eaa37f76b8cd2184db7b3148cc154dfee8ae",
+    "sync": true
+  },
+  "RohatPage": {
+    "bytes": 17184,
+    "sha256": "3d5726d7f8d7ae791a5bf0ad4958d60d76ce25d46005f06e780cd358de62ab78",
+    "sync": true
+  },
+  "AtmPage": {
+    "bytes": 2433,
+    "sha256": "2004e461123b082a0fbcf3c8ea78d98c44114e0038094329b2eb284c21fa58ec",
+    "sync": false
+  },
+  "Checkout": {
+    "bytes": 4555,
+    "sha256": "21a65c7fe97d76bc28665de69a3df79156a8c1b5fa5202fdc654162ec20d1320",
+    "sync": false
+  },
+  "ProductLayout": {
+    "bytes": 902,
+    "sha256": "3b590183ed4b210438e4f9e1777aa9710df33c53c6ce29606c45db7090613537",
+    "sync": true
+  },
+  "CardTable": {
+    "bytes": 17811,
+    "sha256": "343625c51ee11e0870c38d704d25e4abf5bb40eb4676307fe9203479d30e6c74",
+    "sync": true
+  },
+  "CreditTable": {
+    "bytes": 13176,
+    "sha256": "d12dbd794f9509473809a31c1f75eb5e451335b305c1c564c9f4ccb78dbb9415",
+    "sync": true
+  },
+  "CurrentAccountTable": {
+    "bytes": 9610,
+    "sha256": "ec5af3c0dd2dafd474761ba1cda124833471a6ea2a8dc93974611db890ba2754",
+    "sync": true
+  },
+  "DepositTable": {
+    "bytes": 12109,
+    "sha256": "1de0a0e806c7e5442945b904e5967e77873027f7d7b814b6acea57bb96700557",
+    "sync": true
+  },
+  "MoneyTransferTable": {
+    "bytes": 10596,
+    "sha256": "e1c27db8b63927d079288f83868e32ef134d766c377a41392a04b6edab962ec6",
+    "sync": true
+  },
+  "ComplianceCodeGuard": {
+    "bytes": 10361,
+    "sha256": "4b1d121aebdbf4ef57415d91aab8b5148b8eae6a756bfdaaa88206143e4b85f5",
+    "sync": false
+  },
+  "ComplianceListPage": {
+    "bytes": 12121,
+    "sha256": "47a9a2668c633f0cae288b41137b8b918a0fbea359cc6ea0ec5576f5edf5af85",
+    "sync": false
+  },
+  "ComplianceSettings": {
+    "bytes": 14569,
+    "sha256": "9bdf384c2bbef7ef6c58ace08f63e424e969dbca90674ffa9f32d0f3cb57a2cd",
+    "sync": true
+  },
+  "ComplianceRequests": {
+    "bytes": 32117,
+    "sha256": "af786ca25e309736fc6a495f9b81ff523c501c6ca8575f4631c0eb80a4b94a5a",
+    "sync": false
+  },
+  "ComplianceScoreOptions": {
+    "bytes": 9177,
+    "sha256": "002ac38c8be183e7dfab76a279498f4b8ee391d809835f4ff12fab931cdeeda9",
+    "sync": false
+  },
+  "InternetBankingPage": {
+    "bytes": 41633,
+    "sha256": "22dcfec052e703dcc6938176877cc54001b476d1cefad42cd71e772fe3df6925",
+    "sync": false
+  },
+  "PageNotFound": {
+    "bytes": 2654,
+    "sha256": "6722d6238eb6e90de0a697c4f7deadfc390c5dfb3a82f3242358bdda9398f25b",
+    "sync": true
+  }
+}

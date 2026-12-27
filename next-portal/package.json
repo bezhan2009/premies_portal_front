@@ -1,0 +1,19 @@
+{
+  "name": "daily-next-portal",
+  "private": true,
+  "scripts": {
+    "build": "next build --webpack",
+    "build:test": "node stage.mjs test && npm run build",
+    "build:production": "node stage.mjs production && npm run build",
+    "dev": "node stage.mjs test && next dev --webpack"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@babel/parser": "7.28.3",
+    "@babel/traverse": "7.28.3"
+  }
+}

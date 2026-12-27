@@ -1,0 +1,13 @@
+Site,Stage,Run,Visible ms,Encoded bytes
+test,before,1,16490,1946816
+test,before,2,11650,1945428
+test,before,3,11839,1945428
+test,after,1,5279,1241818
+test,after,2,2959,1264890
+test,after,3,4012,1264892
+production,before,1,14271,3491210
+production,before,2,14032,3491210
+production,before,3,19305,3491210
+production,after,1,3020,1936960
+production,after,2,2199,1936960
+production,after,3,2261,1936960

@@ -1,0 +1,13 @@
+site,release,build,trial,visible_ms,scripts,encoded_js_bytes,decoded_js_bytes
+test,before,ucZ1g4D5WgHStiCmt-JFp,1,8665,10,1853309,6793660
+test,before,ucZ1g4D5WgHStiCmt-JFp,2,7419,10,1853309,6793660
+test,before,ucZ1g4D5WgHStiCmt-JFp,3,7706,10,1853309,6793660
+test,after,Hsaxu5-euM7GvtkG0c5Yd,1,1167,9,131937,413824
+test,after,Hsaxu5-euM7GvtkG0c5Yd,2,665,9,131937,413824
+test,after,Hsaxu5-euM7GvtkG0c5Yd,3,889,9,131937,413824
+production,before,Nq7W562Q9sDVT3qO7ngvw,1,13074,14,3307790,11472288
+production,before,Nq7W562Q9sDVT3qO7ngvw,2,10301,14,3307790,11472288
+production,before,Nq7W562Q9sDVT3qO7ngvw,3,7882,14,3307790,11472288
+production,after,niSxj4bVqAFT7FEWHpFdQ,1,1019,9,134446,418895
+production,after,niSxj4bVqAFT7FEWHpFdQ,2,793,9,134446,418895
+production,after,niSxj4bVqAFT7FEWHpFdQ,3,657,9,134446,418895

@@ -1,0 +1,302 @@
+/* Leave component-library controls and visually hidden proxies in their own layouts. */
+:root {
+  --daily-choice: #2460c2;
+  --daily-choice-edge: #8899ae;
+  --daily-choice-inset: #fff;
+  --daily-choice-ring: #236bd4;
+  --daily-choice-text: #17253a;
+  --daily-choice-soft: #50647d;
+  --daily-choice-panel: #fff;
+  --daily-choice-track: #e9eff6;
+  --daily-choice-border: #dbe3ed;
+  --daily-choice-chip: #e9f2ff;
+}
+html:is(.dark,[data-theme=dark]),body.dark {
+  --daily-choice: #3677dc;
+  --daily-choice-edge: #74869e;
+  --daily-choice-inset: #172333;
+  --daily-choice-ring: #8cc0ff;
+  --daily-choice-text: #eef4ff;
+  --daily-choice-soft: #b2c2d9;
+  --daily-choice-panel: #1d293b;
+  --daily-choice-track: #131e30;
+  --daily-choice-border: #36465c;
+  --daily-choice-chip: #273e5d;
+}
+html input[type=checkbox]:not([role=switch],.ant-checkbox-input,.MuiSwitch-input,.MuiSwitchBase-input,.worker-options-list *,[hidden],[class*=switch],.ant-checkbox *,.MuiCheckbox-root *) {
+  appearance: none;
+  position: relative;
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+  flex-shrink: 0;
+  border: 1.5px solid var(--daily-choice-edge);
+  border-radius: 5px;
+  background: var(--daily-choice-inset);
+  box-shadow: inset 0 1px 2px #0017340a;
+  cursor: pointer;
+  transform: none;
+  animation: none;
+  transition: background-color .16s, border-color .16s, box-shadow .16s;
+}
+html body input[type=checkbox]::before,
+html body input[type=checkbox]::after { content: none !important; }
+html body input[type=checkbox]:not([role=switch],.ant-checkbox-input,.MuiSwitch-input,.MuiSwitchBase-input,.worker-options-list *,[hidden],[class*=switch],.ant-checkbox *,.MuiCheckbox-root *):is(:checked,:indeterminate) {
+  background: var(--daily-choice) center/14px 14px no-repeat;
+  border-color: var(--daily-choice);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8l3.4 3.4L13 4.8' fill='none' stroke='white' stroke-width='2.3' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");
+  box-shadow: 0 1px 3px #12396b22;
+}
+html body input[type=checkbox]:not([role=switch],.ant-checkbox-input,.MuiSwitchBase-input,.worker-options-list *,[class*=switch]):indeterminate {
+  background-image: linear-gradient(white,white);
+  background-size: 10px 2px;
+}
+html body input[type=checkbox]:enabled:hover { border-color:var(--daily-choice); transform:none; }
+html body input[type=checkbox]:disabled { cursor:not-allowed; }
+html body input[type=checkbox]:focus-visible,
+html body .daily-levels button:focus-visible,
+html body .daily-switch:has(input:focus-visible) .daily-track {
+  outline: 2px solid var(--daily-choice-ring);
+  outline-offset: 3px;
+}
+
+/* Binary questions elsewhere in Daily retain their explicit Yes / No state. */
+html body .check-box-container .check-box-wrapper {
+  border: 1px solid var(--daily-choice-border);
+  border-radius: 12px;
+  gap: 4px;
+  padding: 4px;
+  background: var(--daily-choice-track) !important;
+}
+html body .check-box-container .check-box-option {
+  font: inherit;
+  border: 1px solid transparent;
+  color: var(--daily-choice-soft);
+  border-radius: 8px;
+  min-height: 34px;
+  background: transparent;
+}
+html body .check-box-container .check-box-option.active {
+  color: var(--daily-choice-text);
+  background: var(--daily-choice-panel);
+  border-color: var(--daily-choice-border);
+  box-shadow: 0 2px 5px #071e3812;
+}
+html body .check-box-container .check-box-option .radio-circle.checked {
+  border: 4px solid var(--daily-choice);
+  background: white;
+  height: 15px;
+  width: 15px;
+  box-sizing: border-box;
+}
+html body .check-box-container .radio-circle.checked::after {content:none;}
+html body .check-box-container.disabled .check-box-option { cursor:not-allowed; }
+
+html body .activ-winter-menu {
+  z-index: 4050;
+  box-sizing: border-box;
+  width: min(362px,calc(100vw - 16px));
+  padding: 0 18px;
+  border-radius: 20px;
+  max-height: calc(100dvh - 16px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--daily-choice-border);
+  background: var(--daily-choice-panel);
+  box-shadow: 0 18px 48px -12px #08162b42,0 3px 12px #04162b12;
+  color: var(--daily-choice-text);
+  font-family: Inter,system-ui,sans-serif;
+  font-size:14px;
+}
+.daily-winter-heading {
+  display:flex;
+  gap:11px;
+  align-items:center;
+  padding:16px 0;
+  border-bottom:1px solid var(--daily-choice-border);
+  font-size:16px;
+  letter-spacing:-.025em;
+  font-weight:700;
+}
+.daily-winter-heading svg {
+  box-sizing: border-box;
+  padding: 7px;
+  width: 34px;
+  height:34px;
+  border-radius:11px;
+  background:var(--daily-choice-chip);
+  color:var(--daily-choice-ring);
+}
+html body .daily-switch,html body .daily-levels {
+  position:relative;
+  display:flex;
+  margin:0;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:15px 0;
+  color:var(--daily-choice-text);
+  font-size:14px;
+  font-weight:550;
+  line-height:1.4;
+  cursor:pointer;
+}
+html body .daily-switch + .daily-switch,html body .daily-levels {
+  border-top:1px solid var(--daily-choice-border);
+}
+html body .daily-switch small, .daily-motion-note {
+  display:block;
+  font-size:12px;
+  font-weight:400;
+  line-height:1.45;
+  color:var(--daily-choice-soft);
+  margin-top:4px;
+}
+html body .daily-switch input[type=checkbox] {
+  position:absolute !important;
+  height:24px !important;
+  width:42px !important;
+  inset:auto 0 auto auto;
+  opacity:0;
+  margin:0;
+  cursor:inherit;
+}
+.daily-motion-note {display:none}
+.daily-track {
+  box-sizing:border-box;
+  display:block;
+  border-radius:999px;
+  flex:0 0 42px;
+  height:24px;
+  background:#8291a6;
+  padding:3px;
+  transition:background .18s;
+  pointer-events:none;
+}
+.daily-track::after {
+  content:"";
+  display:block;
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  background:white;
+  box-shadow:0 1px 3px #071a3840;
+  transition:transform .18s;
+}
+.daily-switch input:checked + .daily-track {background:var(--daily-choice)}
+.daily-switch input:checked + .daily-track::after {transform:translateX(18px)}
+html body .daily-switch:has(input:disabled) {cursor:default;color:var(--daily-choice-soft)}
+.daily-switch input:disabled + .daily-track {background:var(--daily-choice-edge);opacity:.6}
+html body .daily-levels {
+  display:grid;
+  grid-template-columns:1fr;
+  gap:10px;
+  cursor:default;
+  border-bottom:1px solid var(--daily-choice-border);
+}
+html body .daily-levels [role=radiogroup] {
+  display:grid;
+  grid-template-columns: .8fr 1fr 1.15fr 1.08fr;
+  gap:3px;
+  padding:4px;
+  border-radius:12px;
+  background:var(--daily-choice-track);
+}
+html body .daily-levels button[role=radio] {
+  appearance:none;
+  border:0;
+  border-radius:9px;
+  color:var(--daily-choice-soft);
+  padding:9px 2px;
+  font:600 12px/1.3 Inter,system-ui,sans-serif;
+  min-width:0;
+  min-height:35px;
+  background:transparent;
+  cursor:pointer;
+  opacity:1;
+  box-shadow:none;
+  transition:background-color .16s,color .16s;
+}
+html body .daily-levels button[role=radio]:enabled:hover {background:var(--daily-choice-chip);color:var(--daily-choice-text)}
+html body .daily-levels button[role=radio][aria-checked=true]:enabled {color:white;background:#2864c8;box-shadow:0 2px 5px #12346233}
+html body .daily-levels button[role=radio]:disabled {cursor:default}
+html body .daily-levels button[role=radio][aria-checked=true]:disabled {background:var(--daily-choice-border);color:var(--daily-choice-text)}
+@media(max-width:355px) {
+  html body .daily-levels [role=radiogroup] {grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce) {
+  html body input[type=checkbox],.daily-track,.daily-track::after,html body .daily-levels button[role=radio] {transition:none}
+  .daily-motion-note {display:block;margin:0 0 14px}
+}
+@media(forced-colors:active) {
+  html body input[type=checkbox]:not([role=switch]) {appearance:auto!important}
+  .daily-track {border:1px solid ButtonText}
+  .daily-track::after {background:ButtonText}
+  .daily-switch input:checked + .daily-track,html body .daily-levels [aria-checked=true] {outline:2px solid Highlight}
+}
+
+/* Login: phone and SMS code steps inside the same card. */
+.login-step { width: 100%; }
+.login-step .login-form { padding-top: 2px; }
+.login-card-description:not(:empty) { margin-bottom: .5rem; line-height: 1.45; }
+.login-phone { position: relative; }
+.login-phone > span {
+  position: absolute;
+  left: .75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: .875rem;
+  color: var(--text-muted, #64748b);
+  pointer-events: none;
+}
+html .login-phone .form-input { padding-left: 3.4rem; letter-spacing: .02em; }
+.login-code { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+html .login-code > input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  cursor: text;
+}
+.login-code > span {
+  display: grid;
+  place-items: center;
+  height: 52px;
+  border: 1.5px solid var(--border-color, #dbe3ed);
+  border-radius: 10px;
+  color: var(--text-color, #020817);
+  font-size: 1.375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: border-color .16s, box-shadow .16s;
+}
+.login-code > span b { font-weight: inherit; animation: login-digit .18s cubic-bezier(.22,1,.36,1); }
+.login-code > input:focus ~ .is-next { border-color: #c8102e; box-shadow: 0 0 0 3px #c8102e26; }
+.login-code > input:disabled ~ span { opacity: .6; }
+.login-code--error { animation: login-refused .36s ease; }
+.login-code--error > span { border-color: #ef4444; }
+.login-links { display: flex; flex-direction: column; align-items: center; gap: .5rem; }
+.login-link {
+  align-self: center;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--text-muted, #64748b);
+  font-size: .8125rem;
+  cursor: pointer;
+}
+.login-link:enabled:hover { color: var(--text-color, #020817); text-decoration: underline; }
+.login-link:disabled { cursor: default; opacity: .75; }
+.login-link:focus-visible { outline: 2px solid var(--daily-choice-ring); }
+@keyframes login-digit { from { opacity: 0; transform: translateY(6px) scale(.8); } }
+@keyframes login-refused { 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) {
+  .login-code--error, .login-code > span b { animation: none; }
+}
