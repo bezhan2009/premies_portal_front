@@ -1,13 +1,22 @@
-"""build.py WORK OUTPUT: put next-test.tar.gz, next-production.tar.gz and run.sh into one PS1."""
+"""build.py WORK OUTPUT: put the packages of both servers into one PS1.
+WORK holds next-test.tar.gz and next-production.tar.gz (27 December) and pc-monitoring/ with
+run.sh, test.sh, known.env, site.tar.gz, main and pc_monitoring_setup for the test server."""
 from pathlib import Path
 import base64,gzip,hashlib,io,subprocess,sys,tarfile,textwrap
 here=Path(__file__).parent; work,output=map(Path,sys.argv[1:])
 text=(here/'update-activ-daily.template.ps1').read_text(encoding='ascii')
 packages=''
+run=('run.sh',(here/'run.sh').read_bytes().replace(b'\r\n',b'\n'))
+contents={'test':[],'production':[run,('site.tar.gz',(work/'next-production.tar.gz').read_bytes())]}
+for file,data in (run,('site.tar.gz',(work/'next-test.tar.gz').read_bytes())): contents['test'].append(('bank-update-20261227/'+file,data))
+for file in ('run.sh','test.sh','known.env','site.tar.gz','main','pc_monitoring_setup'):
+    data=(work/'pc-monitoring'/file).read_bytes()
+    if file.endswith(('.sh','.env')): data=data.replace(b'\r\n',b'\n')
+    contents['test'].append(('pc-monitoring-20261228/'+file,data))
 for name in ('test','production'):
     raw=io.BytesIO()
     with tarfile.open(fileobj=raw,mode='w') as tar:
-        for file,data in (('run.sh',(here/'run.sh').read_bytes().replace(b'\r\n',b'\n')),('site.tar.gz',(work/f'next-{name}.tar.gz').read_bytes())):
+        for file,data in contents[name]:
             info=tarfile.TarInfo(file); info.size=len(data); info.mode=0o700; tar.addfile(info,io.BytesIO(data))
     data=gzip.compress(raw.getvalue(),mtime=0)
     text=text.replace(f'@@SHA_{name.upper()}@@',hashlib.sha256(data).hexdigest().upper())

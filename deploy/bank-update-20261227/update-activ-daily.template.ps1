@@ -1,5 +1,7 @@
 <#
   Activ Daily: one-file update for the test and production servers.
+  Test: the update of 27 December and the new page "Monitoring PC" (28 December).
+  Production: the update of 27 December only.
 
   Run it on a computer inside the bank network (no VPN needed there):
     powershell -ExecutionPolicy Bypass -File .\update-activ-daily.ps1
@@ -7,6 +9,7 @@
   Only look, change nothing:        ... -CheckOnly
   One server only:                  ... -Server test      (or: production)
   Undo this update on a server:     ... -Rollback -Server production
+  (on test it undoes "Monitoring PC" first, and the 27 December update if run again)
   Also push the backend to GitLab:  ... -GitLab
 
   The script asks for the server password itself. It never stores or prints it.
@@ -21,10 +24,12 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 
-$Release = 'bank-update-20261227'
+# What each package runs on its server. MODE is check, apply or rollback.
 $Servers = @{
-    test       = @{ Address = '10.65.10.19'; Port = 42588; Sha256 = '@@SHA_TEST@@' }
-    production = @{ Address = '10.65.10.20'; Port = 42587; Sha256 = '@@SHA_PRODUCTION@@' }
+    test       = @{ Address = '10.65.10.19'; Port = 42588; Sha256 = '@@SHA_TEST@@'
+        Run = 'd=daily_activ/releases; mkdir -p $d && tar -xzf - -C $d && bash $d/pc-monitoring-20261228/test.sh MODE' }
+    production = @{ Address = '10.65.10.20'; Port = 42587; Sha256 = '@@SHA_PRODUCTION@@'
+        Run = 'd=daily_activ/releases/bank-update-20261227; mkdir -p $d && tar -xzf - -C $d && bash $d/run.sh production MODE' }
 }
 # Public keys of both servers, so the password can only go to the real ones.
 $KnownHosts = @'
@@ -76,7 +81,7 @@ function Update-Server([string]$Name, [string]$Mode) {
         return $false
     }
     Save-Package $Name (Join-Path $Work 'package.tgz')
-    $remote = "umask 077; d=daily_activ/releases/$Release; mkdir -p `$d && tar -xzf - -C `$d && bash `$d/run.sh $Name $Mode"
+    $remote = 'umask 077; ' + $target.Run.Replace('MODE', $Mode)
     $line = "`"`"$Ssh`" $(Get-SshOptions $target) `"$remote`" < package.tgz`""
     $process = Start-Process -FilePath $env:ComSpec -ArgumentList "/d /s /c $line" -WorkingDirectory $Work -NoNewWindow -PassThru
     $null = $process.Handle
