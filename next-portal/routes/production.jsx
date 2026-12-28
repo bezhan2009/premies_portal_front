@@ -1,5 +1,6 @@
 import {Navigate,Outlet,Route,Routes} from '../client/Navigation';
 import LoginPage from '../client/Login';
+import PCMonitoring from '../client/PCMonitoring';
 import {AutoPush} from '../client/extensions';
 import {Fragment} from 'react';
 
@@ -323,6 +324,11 @@ export default function DailyRoutes({screens}) {
               <Outlet />
             </RequireRole>}>
               <Route path={"/processing-search/transactions"} element={<DashboardOperatorProcessingTransactionUniversal />} />
+            </Route>
+            <Route element={<RequireRole allowedRoles={[61, 62, 63, 64, 65]}>
+              <Outlet />
+            </RequireRole>}>
+              <Route path={"/pc-monitoring"} element={<PCMonitoring />} />
             </Route>
             <Route element={<RequireRole allowedRoles={[27]}>
               <Outlet />

@@ -62,6 +62,10 @@ def setup(target,site):
             return route.fulfill(json={'items':[],'stats':[],'total':0,'monthly_limit_minor':0,
                                        'months':[],'month':'2026-12','page':1,'summary':{},'totals':{},
                                        'card_types':[],'templates':{},'from':'2026-01-01','to':'2026-12-31'},headers=headers)
+        if path=='/pc-monitoring/me':
+            return route.fulfill(json={'id':1,'roles':[61,62,63,64,65],'poll_seconds':60},headers=headers)
+        if path.startswith('/pc-monitoring/'):
+            return route.fulfill(status=503,json={'error':'fixture'},headers=headers)
         if req.resource_type in ['xhr','fetch']:
             return route.fulfill(json=[],headers=headers)
         return route.abort()

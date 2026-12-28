@@ -93454,6 +93454,11 @@ html body {
             description: "\u041C\u043E\u043D\u0438\u0442\u043E\u0440\u0438\u043D\u0433 \u0442\u0440\u0430\u043D\u0437\u0430\u043A\u0446\u0438\u0439 \u0443\u043D\u0438\u0432\u0435\u0440\u0441\u0430\u043B\u044C\u043D\u044B\u0439 \u043F\u043E\u0438\u0441\u043A"
           }
         ]
+      }), ne.some((rr) => rr >= 61 && rr <= 65) && dr.push({
+        name: "\u041C\u043E\u043D\u0438\u0442\u043E\u0440\u0438\u043D\u0433 \u041F\u0426",
+        href: "/pc-monitoring",
+        key: "pc_monitoring",
+        icon: Activity
       }), ne.includes(27) && dr.push({
         name: "\u0411\u0430\u0437\u0430 \u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u043E\u0432 \u043A\u043B\u0438\u0435\u043D\u0442\u043E\u0432",
         href: "/client-documents",

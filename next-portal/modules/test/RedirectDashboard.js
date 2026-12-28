@@ -70,6 +70,8 @@ export default function bindRedirectDashboard({
         replace: true
       }) : m.includes(41) ? i("/rohat", {
         replace: true
+      }) : m.some((g) => g >= 61 && g <= 65) ? i("/pc-monitoring", {
+        replace: true
       }) : m.includes(1) ? i("/request-access", {
         replace: true
       }) : i("/404", {
