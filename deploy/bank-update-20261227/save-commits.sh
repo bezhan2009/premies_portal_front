@@ -24,6 +24,10 @@ for file in *.bundle; do
   while read -r ref old; do git -C "$repo" update-ref "refs/before/$stamp/${ref#refs/}" "$old"; done <moved
   if git -C "$repo" fetch -q --no-tags --no-auto-gc "$PWD/$file" '+refs/heads/*:refs/heads/*' '+refs/remotes/*:refs/remotes/*' '+refs/tags/*:refs/tags/*' &&
      missing=$(git bundle list-heads "$file" | while read -r id ref; do [ "$(git -C "$repo" rev-parse -q --verify "$ref")" = "$id" ] || echo "$ref"; done) && [ -z "$missing" ]; then
+    # So that a plain "git clone" gives files.
+    for branch in main master $(git -C "$repo" for-each-ref --format='%(refname:lstrip=2)' refs/heads); do
+      git -C "$repo" show-ref -q --verify "refs/heads/$branch" && git -C "$repo" symbolic-ref HEAD "refs/heads/$branch" && break
+    done
     echo "  $name: $(git -C "$repo" rev-list --all --count) commits, $(git -C "$repo" for-each-ref refs/heads | wc -l) branches"
   else echo "  $name: FAILED"; failed=1; fi
 done
