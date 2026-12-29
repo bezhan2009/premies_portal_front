@@ -2,9 +2,10 @@
 # Server part of update-activ-daily.ps1.
 # usage: run.sh test|production check|apply|rollback
 if [ -z "${INNER:-}" ]; then
+  trap '' HUP PIPE  # a lost connection must not stop the work halfway
   cd "$(dirname "$0")" || exit 1
   { echo; echo "##### $(date '+%F %T') $*"; } >>run.log
-  INNER=1 bash run.sh "$@" 2>&1 | tee -a run.log
+  INNER=1 bash run.sh "$@" 2>&1 | tee -ap run.log
   exit "${PIPESTATUS[0]}"
 fi
 set -Eeuo pipefail
@@ -25,9 +26,12 @@ pages=${PAGES:-$pages}
 case "$mode" in check|apply|rollback) ;; *) echo "unknown mode $mode"; exit 2 ;; esac
 [ -n "${SKIP_ADDRESS:-}" ] || hostname -I | grep -qw "$address" || { echo "STOP: this is not the $target server ($address)"; exit 1; }
 exec 9>deploy.lock; flock -n 9 || { echo "STOP: another run is still working on this server"; exit 1; }
-trap '' HUP
+trap '' HUP PIPE
 
-sql(){ docker exec -i daily_activ-postgres-1 psql -X -U postgres -At -v ON_ERROR_STOP=1 -d premies_portal_db; }
+# The portal's own database: activ_daily_db on test, premies_portal_db on production.
+database=$(docker inspect daily_activ-go-backend-1 -f '{{range .Config.Env}}{{println .}}{{end}}' 2>/dev/null | sed -n 's/^DB_NAME=//p' || true)
+[ -n "$database" ] || { [ "$target" = test ] && database=activ_daily_db || database=premies_portal_db; }
+sql(){ docker exec -i daily_activ-postgres-1 psql -X -U postgres -At -v ON_ERROR_STOP=1 -d "$database"; }
 image(){ docker inspect "$1" -f '{{.Image}}' 2>/dev/null | sed 's/^sha256://'; }
 listed(){ echo "select count(*) from daily_after_hours_access where lower(btrim(login))='$login'" | sql; }
 others(){ docker ps --filter name=daily_activ- --format '{{.Names}} {{.ID}}' | grep -v "^$name " | sort; }
@@ -118,8 +122,10 @@ prepare(){
 
 frontend(){
   echo; echo "== Portal pages"
-  local now; now=$(image "$name")
+  local now; now=$(image "$name" || true)
   if [ -s after.id ] && [ "$now" = "$(cat after.id)" ]; then echo "  already updated"; return 0; fi
+  # A later release of ours holds these pages too: its own check answers for it.
+  if [ "$target" = production ] && grep -qs "$now" ../login-otp-20261229/done.json; then echo "  already updated, with the SMS code at login"; return 0; fi
   case "$now" in
     $before*) ;;
     '') echo "  FAILED: the frontend container was not found"; failed=1; return 0 ;;
