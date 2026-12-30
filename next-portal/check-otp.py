@@ -53,6 +53,8 @@ with sync_playwright() as pw:
         page.locator('#daily-login-password').fill('test-only')
         page.locator('.login-submit').click()
         page.locator('#daily-login-phone').wait_for()
+    # The shared /assets add-ons live on the server only; a pass-through stands in for them here.
+    page.add_init_script("if(window===top)window.__dailyAssistFactories=new Proxy({},{get:()=>()=>props=>props.children??null})")
     page.goto(origin+'/settings?view=theme',wait_until='domcontentloaded')
     page.locator('#daily-login-username').wait_for(timeout=45000)
     page.wait_for_timeout(400)
@@ -64,7 +66,8 @@ with sync_playwright() as pw:
     page.wait_for_timeout(500)
     heights.append(height())
     sizes=set(page.evaluate('window.sizes'))
-    assert heights[0]!=heights[1] and any(min(heights)<x<max(heights) for x in sizes),('The card did not animate its height',heights,sizes)
+    # The card grows while the password is checked, then glides to the height of the next step.
+    assert heights[0]!=heights[1] and any(heights[1]<x<max(sizes) for x in sizes),('The card did not animate its height',heights,sizes)
     assert not page.evaluate("localStorage.getItem('access_token')")
     phone=page.locator('#daily-login-phone')
     assert page.locator('.login-submit').is_disabled()
@@ -110,6 +113,7 @@ with sync_playwright() as pw:
     assert page.evaluate("localStorage.getItem('access_token')")=='fixture'
     print('Phone, code, wrong code, resend, restart and sign-in OK',flush=True)
     for reason,text in (('outside_working_hours','Рабочее время закончилось'),('otp_required','начался новый день')):
+        page.wait_for_load_state('load'); page.wait_for_timeout(2500)  # a session is ended while someone works, not while the page still opens
         ended[0]=reason
         page.evaluate("localStorage.setItem('access_token','fixture');localStorage.setItem('refresh_token','fixture')")
         page.evaluate("fetch('http://10.65.10."+('19' if target=='test' else '20')+":7575/users/me').catch(()=>{})")
