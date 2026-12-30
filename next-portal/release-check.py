@@ -11,6 +11,8 @@ with sync_playwright() as pw:
     page.route('**/*',local)
     page.route_web_socket('**/*',lambda ws:None)
     page.on('pageerror',lambda error:errors.append(type(error).__name__))
+    # The shared /assets add-ons live on the server only; a pass-through stands in for them here.
+    page.add_init_script("if(window===top)window.__dailyAssistFactories=new Proxy({},{get:()=>()=>props=>props.children??null})")
     page.goto(origin+'/login')
     page.locator('input[type=password]').first.wait_for()
     page.evaluate("""()=>Object.assign(localStorage,{access_token:'fixture',refresh_token:'fixture',

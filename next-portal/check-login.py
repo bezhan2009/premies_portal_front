@@ -35,6 +35,8 @@ with sync_playwright() as pw:
             if(++replacements>10)throw Error('Repeated redirect');
             return replace(...args);
         };''')
+    # The shared /assets add-ons live on the server only; a pass-through stands in for them here.
+    page.add_init_script("if(window===top)window.__dailyAssistFactories=new Proxy({},{get:()=>()=>props=>props.children??null})")
     page.goto(origin+'/settings?view=theme#palette',wait_until='domcontentloaded')
     password=page.locator('input[autocomplete=current-password]')
     try:

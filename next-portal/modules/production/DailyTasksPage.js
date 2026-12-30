@@ -1,4 +1,5 @@
 // Recovered from the production release. Shared dependencies are bound once.
+import DayRepair from '../../client/DayRepair';
 export default function bindDailyTasksPage({
   Alert,
   Button$2,
@@ -35,6 +36,7 @@ export default function bindDailyTasksPage({
   selectedHistoricalIDs,
   staticMethods
 }) {
+  const repairUI = { Alert, Button: Button$2, Card: Card$1, Checkbox, DatePicker, Modal: Modal$2, Space: Space$1, Tag, Text: Text$7 };
   return () => {
     var _a;
     const [i, u] = reactExports.useState([]), [d, f] = reactExports.useState(false), [p, m] = reactExports.useState(false), [h, g] = reactExports.useState(null), [v, A] = reactExports.useState(formatLocalInputDateTime()), [b, E] = reactExports.useState(48), [j, w] = reactExports.useState(5), [S, C] = reactExports.useState(null), [_, R] = reactExports.useState(""), [D, T] = reactExports.useState(null), [O, M] = reactExports.useState(null), [H, Y] = reactExports.useState(""), [ee, ne] = reactExports.useState(false), [ie, se] = reactExports.useState(null), fe = reactExports.useRef(false), de = reactExports.useMemo(() => historicalJobIDs(i), [
@@ -463,6 +465,12 @@ export default function bindDailyTasksPage({
           style: {
             marginBottom: 16
           }
+        }),
+        jsxRuntimeExports.jsx(DayRepair, {
+          ui: repairUI,
+          api: apiClient,
+          dayjs,
+          formatDate: formatDateTime$4
         }),
         jsxRuntimeExports.jsxs(Card$1, {
           title: jsxRuntimeExports.jsxs(Space$1, {
