@@ -19,8 +19,9 @@ config.scripts=config.scripts.filter(src=>!src.startsWith('/assets/index-'));
 config.sessionOrigin=target==='production'?'http://10.65.10.20:7575':null;
 config.authOrigin=config.sessionOrigin||'http://10.65.10.19:7575';
 mkdirSync('public',{recursive:true});
-// SMS code at login is on trial: only the TEST build contains its screens.
-writeFileSync('generated/login-code.js',target==='test'
+// The SMS code screens are always in the TEST build. The production build gets them
+// with DAILY_LOGIN_CODE=1: that is the package that turns the code on there.
+writeFileSync('generated/login-code.js',target==='test'||process.env.DAILY_LOGIN_CODE==='1'
   ?"export {CodeStep,PhoneStep} from '../client/LoginCode';\n"
   :"export const CodeStep=null;\nexport const PhoneStep=null;\n");
 function stage(name,ext,source){
