@@ -1,13 +1,13 @@
 import {useCallback,useEffect,useRef,useState} from 'react';
 
 const money=minor=>(minor/100).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})+' TJS';
-const PARTS=[['proxy','Proxy Pay, не оплачено'],['qr','QR-кешбэк, не выплачен'],['retry','Proxy Pay, отказ АБС: отправить ещё раз']];
+const PARTS=[['proxy','Proxy Pay, не оплачено'],['qr','QR-кешбэк, не выплачен'],['atm','Комиссии банкоматов, не проведены'],['retry','Proxy Pay, отказ АБС: отправить ещё раз']];
 const STATUS={loading:['processing','Загрузка'],ready:['blue','Посчитано'],paying:['processing','Оплата'],done:['green','Готово'],partial:['orange','Оплачено не всё'],failed:['red','Не выполнено'],stopped:['default','Остановлено']};
 const days=run=>run.from===run.to?run.from.split('-').reverse().join('.'):run.from.split('-').reverse().join('.')+' – '+run.to.split('-').reverse().join('.');
 const reason=error=>error?.response?.data?.error||'Сервер не ответил. Обновите страницу и проверьте состояние перед повтором.';
 const label={display:'block',fontWeight:600,marginBottom:6};
 
-// Loads a period of Proxy Pay and QR cashback again and pays what is still unpaid.
+// Loads a period of Proxy Pay, QR cashback and ATM commissions again and pays what is still unpaid.
 // The components of the page come in "ui", so the card looks like its neighbours.
 export default function DayRepair({ui,api,dayjs,formatDate}){
   const {Alert,Button,Card,Checkbox,DatePicker,Modal,Space,Tag,Text}=ui;
@@ -57,7 +57,7 @@ export default function DayRepair({ui,api,dayjs,formatDate}){
   const future=d=>d&&d.isAfter(dayjs(),'day');
   const state=run&&(STATUS[run.status]||['default',run.status]);
 
-  return <Card title="Proxy Pay и QR-кешбэк: загрузить и оплатить период" style={{marginBottom:24,borderRadius:16}}>
+  return <Card title="Proxy Pay, QR-кешбэк и комиссии банкоматов: загрузить и оплатить период" style={{marginBottom:24,borderRadius:16}}>
     <Space direction="vertical" size={16} style={{width:'100%'}}>
       <Text type="secondary">Загружает операции выбранных дней заново и показывает, что ещё не оплачено. Деньги уходят только после вашего подтверждения. Оплаченное второй раз не отправляется.</Text>
       <Space wrap size={16} align="end">

@@ -10,7 +10,8 @@ _,origin,local,errors,_=setup('production',work/'next-production')
 calls=[];state={'step':'none','retry':True,'missing':False,'fail':False}
 run=lambda status,message,**x:{'id':'r1','from':'2026-12-29','to':'2026-12-29','status':status,'message':message,'total_minor':0,'created_login':'operator','confirmed_login':'','created_at':'2026-12-30T10:00:00Z','confirmed_at':None}|x
 part=lambda n,m:{'count':n,'minor':m}
-plan={'proxy':part(37,371850),'deposits':part(2,20100),'retry':part(1,10050),'qr':part(3,900)}
+plan={'proxy':part(37,371850),'deposits':part(2,20100),'retry':part(1,10050),'qr':part(3,900),'atm':part(4,1000)}
+cashback={'running':False,'status':'failed','last_error':'сводка','job_progress':{'return_cashback_card':{'id':'return_cashback_card','message':'Подходящих операций: 9','last_error':'АБС отклонила: 1'}}}
 def answer():
     base={'run':None,'notes':[],'history':[],'can_retry':state['retry'],'max_days':7}
     if state['step']=='loading':return base|{'run':run('loading','Загружаю Proxy Pay за 29.12.2026')}
@@ -30,7 +31,7 @@ def fulfill(route):
         if state['step']=='loading':state['step']='ready'
         return route.fulfill(json=result,headers=h)
     if path=='/daily-tasks/jobs/activity':return route.fulfill(json={'jobs':{},'checked_at':'2026-12-30T10:00:00Z'},headers=h)
-    if path=='/daily-tasks/jobs/backfill/status':return route.fulfill(json={'running':False,'status':'idle'},headers=h)
+    if path=='/daily-tasks/jobs/backfill/status':return route.fulfill(json=cashback,headers=h)
     return local(route)
 with sync_playwright() as pw:
     browser=pw.chromium.launch(channel='chrome',headless=True)
@@ -47,16 +48,18 @@ with sync_playwright() as pw:
     pay=card.get_by_role('button',name='Оплатить 37 на 3 718,50 TJS'.replace(' 718','\u00a0718'));pay.wait_for()
     assert calls==[('POST','/daily-tasks/repair',calls[0][2])] and set(calls[0][2])=={'from','to'},calls
     assert not card.get_by_role('checkbox',name='отказ АБС').is_checked() and not card.get_by_role('checkbox',name='QR').is_checked()
-    card.get_by_role('checkbox',name='QR').check()
+    assert not card.get_by_role('checkbox',name='Комиссии банкоматов').is_checked()
+    card.get_by_role('checkbox',name='QR').check();card.get_by_role('checkbox',name='Комиссии банкоматов').check()
+    page.get_by_text('Подходящих операций: 9').wait_for();page.get_by_text('АБС отклонила: 1').wait_for();assert page.get_by_text('сводка').count()==0
     page.screenshot(path=shots/'ready.png')
-    card.get_by_role('button',name='Оплатить 40').click()
+    card.get_by_role('button',name='Оплатить 44').click()
     dialog=page.get_by_role('dialog');dialog.wait_for();page.wait_for_timeout(300);page.screenshot(path=shots/'confirm.png')
     dialog.get_by_role('button',name='Отмена').click();dialog.wait_for(state='hidden');assert len(calls)==1
-    state['fail']=True;card.get_by_role('button',name='Оплатить 40').click();dialog.get_by_role('button',name='Оплатить').click()
+    state['fail']=True;card.get_by_role('button',name='Оплатить 44').click();dialog.get_by_role('button',name='Оплатить').click()
     card.get_by_text('Расчёт старше 30 минут').wait_for();dialog.wait_for(state='hidden');state['fail']=False
-    card.get_by_role('button',name='Оплатить 40').click();dialog.get_by_role('button',name='Оплатить').dblclick()
+    card.get_by_role('button',name='Оплатить 44').click();dialog.get_by_role('button',name='Оплатить').dblclick()
     card.get_by_text('проведено 37').wait_for()
-    pays=[c for c in calls if c[1].endswith('/pay')];assert pays[1:]==[('POST','/daily-tasks/repair/r1/pay',{'parts':['proxy','qr'],'total_minor':372750,'confirmed':True})],pays
+    pays=[c for c in calls if c[1].endswith('/pay')];assert pays[1:]==[('POST','/daily-tasks/repair/r1/pay',{'parts':['proxy','qr','atm'],'total_minor':373750,'confirmed':True})],pays
     dialog.wait_for(state='hidden');page.screenshot(path=shots/'done.png')
     state.update(step='ready',retry=False);open_page();card.get_by_role('button',name='Оплатить 37').wait_for()
     assert card.get_by_role('checkbox',name='отказ АБС').count()==0
